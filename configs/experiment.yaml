@@ -1,0 +1,171 @@
+# Experiment Configuration: Evidence-Grounded Verification and Triage for Alzheimer's MRI Classification
+
+project:
+  name: "alzheimers-evidence-triage"
+  seeds: [42, 123, 456]
+  deterministic: true
+
+paths:
+  raw_data_dir: "data/raw"
+  processed_data_dir: "data/processed"
+  splits_dir: "data/splits"
+  metadata_csv: "data/metadata/patient_context.csv"
+  guidelines_dir: "data/guidelines"
+  retrieval_qa_json: "data/guidelines/retrieval_qa.json"
+  index_dir: "index"
+  faiss_index_path: "index/faiss_guidelines.index"
+  chunks_metadata_path: "index/chunks_metadata.jsonl"
+  checkpoints_dir: "outputs/checkpoints"
+  predictions_dir: "outputs/predictions"
+  gradcam_dir: "outputs/gradcam"
+  llm_reports_dir: "outputs/llm_reports"
+  triage_dir: "outputs/triage"
+  tables_dir: "outputs/tables"
+  figures_dir: "outputs/figures"
+  annotations_dir: "annotations"
+  prompts_dir: "configs/prompts"
+
+data:
+  dataset_source: "OASIS-1"  # Options: OASIS-1, OASIS-2, ADNI, KAGGLE_FALLBACK
+  input_format: "auto"       # "auto", "nifti", or "2d_folders"
+  image_size: [224, 224]
+  classes:
+    - "Non-Demented"
+    - "Very Mild Impairment"
+    - "Mild Impairment"
+    - "Moderate Impairment"
+  # Map raw folder/CDR labels to the canonical 4 classes above
+  label_aliases:
+    "0": "Non-Demented"
+    "0.0": "Non-Demented"
+    "NonDemented": "Non-Demented"
+    "Non-Demented": "Non-Demented"
+    "CN": "Non-Demented"
+    "0.5": "Very Mild Impairment"
+    "VeryMildDemented": "Very Mild Impairment"
+    "Very Mild Demented": "Very Mild Impairment"
+    "Very Mild Impairment": "Very Mild Impairment"
+    "EMCI": "Very Mild Impairment"
+    "1": "Mild Impairment"
+    "1.0": "Mild Impairment"
+    "MildDemented": "Mild Impairment"
+    "Mild Demented": "Mild Impairment"
+    "Mild Impairment": "Mild Impairment"
+    "LMCI": "Mild Impairment"
+    "2": "Moderate Impairment"
+    "2.0": "Moderate Impairment"
+    "ModerateDemented": "Moderate Impairment"
+    "Moderate Demented": "Moderate Impairment"
+    "Moderate Impairment": "Moderate Impairment"
+    "AD": "Moderate Impairment"
+  nifti_num_middle_slices: 5
+  nifti_slice_step: 2
+  phash_size: 8
+  phash_hamming_threshold: 2
+  split_ratios:
+    train: 0.70
+    val: 0.15
+    test: 0.15
+  # Synthetic metadata fallback (ONLY used if real metadata is absent; strictly independent of label!)
+  allow_synthetic_metadata: false
+
+training:
+  models:
+    - "baseline_cnn"
+    - "resnet50"
+    - "vgg16_frozen"
+    - "vgg16_finetuned"
+  batch_size: 32
+  num_workers: 2
+  epochs: 20
+  patience: 6
+  use_amp: true
+  use_class_weights: true
+  imagenet_mean: [0.485, 0.456, 0.406]
+  imagenet_std: [0.229, 0.224, 0.225]
+  augmentation:
+    random_horizontal_flip: true
+    random_rotation_deg: 10
+    brightness_jitter: 0.10
+    contrast_jitter: 0.10
+  model_params:
+    baseline_cnn:
+      optimizer: "adamw"
+      lr: 3.0e-4
+      weight_decay: 1.0e-4
+    resnet50:
+      optimizer: "adamw"
+      head_warmup_epochs: 3
+      head_lr: 1.0e-4
+      finetune_lr: 1.0e-5
+      weight_decay: 1.0e-4
+      unfreeze_layer: "layer4"
+    vgg16_frozen:
+      optimizer: "adamw"
+      lr: 3.0e-4
+      weight_decay: 1.0e-4
+      freeze_features: true
+      classifier_hidden_dim: null  # null = standard 4096-dim torchvision VGG16
+    vgg16_finetuned:
+      optimizer: "adamw"
+      lr: 1.0e-5
+      weight_decay: 1.0e-4
+      unfreeze_from_layer_idx: 24  # VGG16 block5 conv layers
+      classifier_hidden_dim: null  # null = standard 4096-dim torchvision VGG16
+
+calibration:
+  primary_models: ["vgg16_frozen", "vgg16_finetuned", "resnet50", "baseline_cnn"]
+  num_bins: 15
+  init_temperature: 1.5
+
+gradcam:
+  models: ["vgg16_frozen", "vgg16_finetuned"]
+  faithfulness_steps: 10
+  sample_vis_count: 8
+
+rag:
+  chunk_size_words: 350
+  chunk_overlap_words: 50
+  embedding_model: "BAAI/bge-small-en-v1.5"
+  top_k: 5
+  guidelines_sources:
+    - title: "WHO Guidelines on Risk Reduction of Cognitive Decline and Dementia"
+      year: 2019
+      filename: "who_dementia_guidelines_2019.pdf"
+      url: "https://www.who.int/publications/i/item/9789241550543"
+    - title: "NIA-AA Research Framework: Toward a biological definition of Alzheimer's disease"
+      year: 2018
+      doi: "10.1016/j.jalz.2018.02.018"
+      filename: "nia_aa_2018_framework.pdf"
+
+llm:
+  provider: "groq"
+  model: "llama-3.1-8b-instant"  # Verify active slug at console.groq.com/docs/models
+  temperature: 0.0
+  max_tokens: 512
+  sample_size: 80  # Stratified test subset size (set null for full test set)
+  rate_limit_sleep_sec: 2.5
+  max_api_retries: 4
+
+verifier:
+  nli_model: "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli"
+  entailment_threshold: 0.50
+  contradiction_threshold: 0.50
+  verification_score_threshold: 0.50  # tau_V
+  max_retries: 2
+  human_audit_sample_size: 60
+
+triage:
+  primary_model: "vgg16_finetuned"
+  tau_p_default: 0.70
+  tau_v_default: 0.50
+  tau_p_sweep: [0.60, 0.70, 0.80, 0.85, 0.90]
+  reliability_weights:
+    confidence: 0.4
+    explainability: 0.3
+    verification: 0.3
+
+evaluation:
+  bootstrap_samples: 1000
+  confidence_level: 0.95
+  figure_dpi: 300

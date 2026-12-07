@@ -1,0 +1,26 @@
+Your previous clinical triage note contained claims that were not sufficiently grounded in the provided patient/MRI inputs or the retrieved NIA-AA/WHO guideline excerpts.
+
+PREVIOUS NOTE:
+{previous_note}
+
+VERIFIER FEEDBACK:
+- Verification Score (V): {verification_score:.3f} (threshold: {threshold:.2f})
+- Flagged Unsupported or Contradicted Claims:
+{flagged_claims}
+
+INSTRUCTIONS FOR REVISION:
+1. Remove or rewrite every flagged claim so that EVERY sentence is strictly entailed by either the patient/MRI inputs or the retrieved guideline excerpts below.
+2. Cite the exact [Source, p.X] tag for every guideline-based statement.
+3. Keep the note concise (3-6 atomic sentences) and strictly non-diagnostic.
+
+PATIENT & IMAGING INPUTS:
+- Case ID: {case_id}
+- Predicted Impairment Class: {predicted_class}
+- Calibrated Confidence (P): {calibrated_confidence:.3f}
+- Grad-CAM Intracranial Overlap (X): {intracranial_overlap:.3f}
+- Grad-CAM 3x3 Spatial Focus: {gradcam_grid_summary}
+- Patient Context: Age={age}, Sex={sex}, MMSE={mmse}, Metadata Source={metadata_source}
+
+{guideline_block}
+
+Write the revised, strictly evidence-grounded clinical triage note:

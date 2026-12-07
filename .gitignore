@@ -1,0 +1,26 @@
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Raw & Processed Datasets
+data/raw/
+data/processed/
+data/guidelines/*.pdf
+MRI_OASIS_IXI_Dataset/
+MRI_OASIS_IXI_Files/
+*.nii
+*.nii.gz
+
+# Large Binary Artifacts & Checkpoints
+outputs/checkpoints/*.pt
+outputs/checkpoints/*.pth
+index/*.index
+
+# Private Audit Mapping (keep separate from blinded annotator sheets)
+annotations/sample_key_private.csv

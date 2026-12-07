@@ -1,0 +1,152 @@
+[
+  {
+    "id": "qa_01",
+    "query": "What are the AT(N) biomarker groupings in the NIA-AA Research Framework?",
+    "expected_keywords": ["AT(N)", "amyloid", "tau", "neurodegeneration"],
+    "expected_source_substring": "nia_aa"
+  },
+  {
+    "id": "qa_02",
+    "query": "How is neurodegeneration or neuronal injury (N) assessed using structural MRI?",
+    "expected_keywords": ["MRI", "atrophy", "neurodegeneration"],
+    "expected_source_substring": "nia_aa"
+  },
+  {
+    "id": "qa_03",
+    "query": "Are clinical cognitive syndromes like MCI or dementia sufficient alone to define Alzheimer's disease biologically under NIA-AA?",
+    "expected_keywords": ["syndromal", "biological", "biomarker"],
+    "expected_source_substring": "nia_aa"
+  },
+  {
+    "id": "qa_04",
+    "query": "What physical activity interventions does the WHO recommend for reducing risk of cognitive decline?",
+    "expected_keywords": ["physical activity", "cognitive decline"],
+    "expected_source_substring": "who"
+  },
+  {
+    "id": "qa_05",
+    "query": "What does WHO recommend regarding tobacco cessation and cognitive decline?",
+    "expected_keywords": ["tobacco", "cessation"],
+    "expected_source_substring": "who"
+  },
+  {
+    "id": "qa_06",
+    "query": "What dietary patterns such as the Mediterranean diet are evaluated in the WHO guidelines?",
+    "expected_keywords": ["diet", "Mediterranean"],
+    "expected_source_substring": "who"
+  },
+  {
+    "id": "qa_07",
+    "query": "How does WHO address hypertension management for dementia risk reduction?",
+    "expected_keywords": ["hypertension", "blood pressure"],
+    "expected_source_substring": "who"
+  },
+  {
+    "id": "qa_08",
+    "query": "What does WHO state about vitamin B or E supplementation for preventing cognitive decline?",
+    "expected_keywords": ["vitamin", "supplementation"],
+    "expected_source_substring": "who"
+  },
+  {
+    "id": "qa_09",
+    "query": "How does the NIA-AA framework distinguish Alzheimer's pathologic change from Alzheimer's disease?",
+    "expected_keywords": ["pathologic change", "amyloid", "tau"],
+    "expected_source_substring": "nia_aa"
+  },
+  {
+    "id": "qa_10",
+    "query": "What role does clinical staging (cognitively unimpaired, MCI, dementia) play alongside biomarker profiles?",
+    "expected_keywords": ["cognitively unimpaired", "MCI", "dementia"],
+    "expected_source_substring": "nia_aa"
+  },
+  {
+    "id": "qa_11",
+    "query": "Does WHO recommend cognitive training interventions for older adults with normal cognition or MCI?",
+    "expected_keywords": ["cognitive", "training"],
+    "expected_source_substring": "who"
+  },
+  {
+    "id": "qa_12",
+    "query": "What does WHO recommend for diabetes mellitus management in relation to dementia risk?",
+    "expected_keywords": ["diabetes", "glycaemic"],
+    "expected_source_substring": "who"
+  },
+  {
+    "id": "qa_13",
+    "query": "What is the role of structural MRI hippocampal volume or medial temporal atrophy in neurodegenerative staging?",
+    "expected_keywords": ["MRI", "atrophy"],
+    "expected_source_substring": "nia_aa"
+  },
+  {
+    "id": "qa_14",
+    "query": "Does WHO recommend routine use of multi-domain interventions for cognitive decline risk reduction?",
+    "expected_keywords": ["intervention", "cognitive"],
+    "expected_source_substring": "who"
+  },
+  {
+    "id": "qa_15",
+    "query": "How should research frameworks vs clinical diagnostic criteria be separated in NIA-AA?",
+    "expected_keywords": ["research", "clinical"],
+    "expected_source_substring": "nia_aa"
+  },
+  {
+    "id": "qa_16",
+    "query": "What does WHO say about alcohol use disorders and risk of cognitive decline?",
+    "expected_keywords": ["alcohol", "cognitive"],
+    "expected_source_substring": "who"
+  },
+  {
+    "id": "qa_17",
+    "query": "What does WHO recommend regarding management of depression and social isolation for cognitive health?",
+    "expected_keywords": ["depression", "social"],
+    "expected_source_substring": "who"
+  },
+  {
+    "id": "qa_18",
+    "query": "How are PET and CSF biomarkers categorized within the AT(N) system?",
+    "expected_keywords": ["CSF", "PET"],
+    "expected_source_substring": "nia_aa"
+  },
+  {
+    "id": "qa_19",
+    "query": "What does WHO recommend regarding hearing loss management and cognitive decline?",
+    "expected_keywords": ["hearing", "cognitive"],
+    "expected_source_substring": "who"
+  },
+  {
+    "id": "qa_20",
+    "query": "What does WHO advise about dyslipidaemia and weight management for mid-life dementia risk?",
+    "expected_keywords": ["dyslipidaemia", "weight"],
+    "expected_source_substring": "who"
+  },
+  {
+    "id": "qa_21",
+    "query": "How does NIA-AA define mild cognitive impairment (MCI) vs mild, moderate, and severe dementia stages?",
+    "expected_keywords": ["mild", "moderate", "dementia"],
+    "expected_source_substring": "nia_aa"
+  },
+  {
+    "id": "qa_22",
+    "query": "Can MRI alone establish etiologic specificity for Alzheimer's amyloid pathology?",
+    "expected_keywords": ["MRI", "amyloid"],
+    "expected_source_substring": "nia_aa"
+  },
+  {
+    "id": "qa_23",
+    "query": "What does WHO state regarding strength and quality of evidence (GRADE) for lifestyle recommendations?",
+    "expected_keywords": ["evidence", "recommendation"],
+    "expected_source_substring": "who"
+  },
+  {
+    "id": "qa_24",
+    "query": "What neuropathologic or CSF/PET criteria confirm Alzheimer's continuum?",
+    "expected_keywords": ["continuum", "amyloid"],
+    "expected_source_substring": "nia_aa"
+  },
+  {
+    "id": "qa_25",
+    "query": "What guidance does WHO provide on multi-component physical and dietary lifestyle advice?",
+    "expected_keywords": ["physical", "diet"],
+    "expected_source_substring": "who"
+  }
+]

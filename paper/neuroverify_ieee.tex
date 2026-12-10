@@ -9,31 +9,52 @@
 \usepackage{booktabs}
 \usepackage{multirow}
 \usepackage{array}
+\usepackage{microtype}
+\usepackage{balance}
 \usepackage{url}
 \usepackage[hidelinks]{hyperref}
 
-\graphicspath{{../outputs/figures/}{figures/}}
+\graphicspath{{../outputs/figures/}{figures/}{./}}
+
+\raggedbottom
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\textfloatsep}{8pt plus 1pt minus 2pt}
+\setlength{\floatsep}{6pt plus 1pt minus 2pt}
+\setlength{\intextsep}{6pt plus 1pt minus 2pt}
+\setlength{\abovecaptionskip}{4pt plus 1pt minus 1pt}
+\setlength{\belowcaptionskip}{2pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{5pt plus 1pt minus 2pt}
+\setlength{\belowdisplayskip}{5pt plus 1pt minus 2pt}
 
 \begin{document}
 
 \title{NeuroVerify: Clinical RAG for Calibrated Alzheimer's Disease MRI Triage}
 
 \author{
-\IEEEauthorblockN{Praveen A}
-\IEEEauthorblockA{\textit{Department of Information Technology} \\
-\textit{K. S. Rangasamy College of Technology} \\
-Tiruchengode, Tamil Nadu, India}
+\IEEEauthorblockN{A. Praveen}
+\IEEEauthorblockA{\textit{Dept. of Information Technology} \\
+\textit{K.S. Rangasamy College of Technology}\\
+Tiruchengode, Tamil Nadu, India \\
+praveen.dev.cloud@gmail.com}
 \and
 \IEEEauthorblockN{S. Niranjan}
-\IEEEauthorblockA{\textit{Department of Information Technology} \\
-\textit{K. S. Rangasamy College of Technology} \\
-Tiruchengode, Tamil Nadu, India}
+\IEEEauthorblockA{\textit{Dept. of Information Technology} \\
+\textit{K.S. Rangasamy College of Technology}\\
+Tiruchengode, Tamil Nadu, India \\
+nickniranjan@gmail.com}
+\and
+\IEEEauthorblockN{Dr. S. Sarumathi}
+\IEEEauthorblockA{\textit{Head of the Department} \\
+\textit{K.S. Rangasamy College of Technology}\\
+Tiruchengode, Tamil Nadu, India \\
+hodit@ksrct.ac.in}
 }
 
 \maketitle
 
 \begin{abstract}
-Deep learning models for structural magnetic resonance imaging (MRI) staging of Alzheimer's disease often suffer from patient-level data leakage, uncalibrated overconfidence, ungrounded saliency explanations, and factual hallucinations when large language models (LLMs) summarize predictions into clinical notes. We present \textbf{NeuroVerify}, an end-to-end research-only triage and verification pipeline evaluated under strict patient-level isolation on 235 clinically assessed OASIS-1 T1-weighted scans. Using MD5 and perceptual-hash (pHash) deduplication, 2,115 axial mid-brain slices are filtered to 929 distinct slices across 225 unique patients partitioned into disjoint train/validation/test splits (663/133/133 slices; 162/32/31 patients; 0 patient overlap) over three classes: \textit{Non-Demented} (CDR 0.0), \textit{Very Mild Impairment} (CDR 0.5), and \textit{Mild-to-Moderate Impairment} (CDR $\ge 1.0$). Across three random seeds, a fine-tuned VGG16 backbone achieves 59.15\% $\pm$ 3.39\% patient-disjoint accuracy (59.40\% on seed 42; 62.41\% on seed 456) and 0.7643 macro-AUC. Validation-fitted temperature scaling ($T=2.687$ mean) reduces expected calibration error (ECE) by 52.5\% (0.1862 $\rightarrow$ 0.0885) and negative log-likelihood (NLL) from 1.0871 to 0.8212. For evidence-grounded reporting, NeuroVerify pairs Grad-CAM intracranial overlap ($X \in [0, 1]$) and deletion/insertion faithfulness with a FAISS index over official WHO (2019) and NIA-AA (2018) guidelines (Recall@5 = 96.0\%, MRR@5 = 0.83), a \texttt{qwen/qwen3.8-27b} clinical analyst, and an atomic DeBERTa-v3 natural language inference (NLI) verifier with a bounded 2-retry self-correction loop. On 80 stratified test cases, bounded retries recover 45 of 70 initially low-verification notes and reduce automated NLI-flagged claims from 74.43\% to 43.49\%. A blinded two-annotator audit over $N=588$ claims across 60 cases achieves 82.14\% raw agreement (Cohen's $\kappa = 0.702$, verifier F1 = 0.716) and confirms a reduction in human-audited unsupported/contradicted claims from 89.51\% (256/286, no-RAG) to 38.41\% (116/302, verified RAG). Finally, three-tier selective triage ($R = 0.4P + 0.3X + 0.3V$, $\tau_P = 0.70, \tau_V = 0.50$) isolates 16.25\% (13/80) Auto-Supported cases at 76.92\% MRI accuracy (87.50\% at $\tau_P = 0.80$) while safely referring uncertain cases (52.24\% accuracy) to clinicians.
+Deep learning models for structural magnetic resonance imaging (MRI) staging of Alzheimer's disease often suffer from patient-level data leakage, uncalibrated overconfidence, ungrounded saliency explanations, and factual hallucinations when large language models (LLMs) summarize predictions into clinical notes. We present \textbf{NeuroVerify}, an end-to-end research-only triage and verification pipeline evaluated under strict patient-level isolation on 235 clinically assessed OASIS-1 T1-weighted scans (929 MD5/pHash-deduplicated slices from 2,115 raw mid-brain slices across 225 unique patients; 663/133/133 train/validation/test slices; 162/32/31 patients; 0 patient overlap) over \textit{Non-Demented} (CDR 0.0), \textit{Very Mild Impairment} (CDR 0.5), and \textit{Mild-to-Moderate Impairment} (CDR $\ge 1.0$). Across three random seeds, a fine-tuned VGG16 backbone achieves 59.15\% $\pm$ 3.39\% patient-disjoint accuracy (59.40\% on seed 42; 62.41\% on seed 456) and 0.7643 macro-AUC, while validation-fitted temperature scaling ($T=2.687$ mean) reduces expected calibration error (ECE) by 52.5\% (0.1862 $\rightarrow$ 0.0885) and negative log-likelihood (NLL) from 1.0871 to 0.8212 alongside Grad-CAM intracranial overlap ($X=0.184$) and 0.663 insertion AUC. Integrating FAISS retrieval over official WHO (2019) and NIA-AA (2018) guidelines (Recall@5 = 96.0\%, MRR@5 = 0.83) with a \texttt{qwen/qwen3.8-27b} analyst and bounded 2-retry DeBERTa-v3 NLI verification recovers 45/70 low-verification notes on 80 stratified test cases, cuts automated flagged claims from 74.43\% to 43.49\% and blinded dual-annotator unsupported/contradicted claims ($N=588$ claims across 60 cases, 82.14\% agreement, Cohen's $\kappa = 0.702$, verifier F1 = 0.716) from 89.51\% (256/286, no-RAG) to 38.41\% (116/302, verified RAG), and supports three-tier selective triage ($R = 0.4P + 0.3X + 0.3V$, $\tau_P = 0.70, \tau_V = 0.50$) isolating 16.25\% (13/80) Auto-Supported cases at 76.92\% MRI accuracy (87.50\% at $\tau_P = 0.80$) while safely referring uncertain cases (52.24\% accuracy) to clinicians.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -50,6 +71,7 @@ To address these gaps simultaneously, we introduce \textbf{NeuroVerify}, an end-
     \item \textbf{Guideline-Grounded RAG with NLI Self-Correction:} We index official World Health Organization (WHO, 2019) \cite{who2019dementia} and NIA-AA Research Framework (2018) \cite{jack2018niaaa} PDFs in FAISS \cite{johnson2021faiss}, generate structured notes via \texttt{qwen/qwen3.8-27b}, and verify every atomic sentence using DeBERTa-v3 NLI \cite{laurer2024deberta} with a bounded 2-retry feedback loop, validated through a blinded two-annotator human audit ($N=588$ claims).
     \item \textbf{Three-Tier Selective Triage:} Rather than forcing autonomous decisions on uncertain scans, we introduce a composite reliability score $R = 0.4P + 0.3X + 0.3V$ and confidence/verification gates that route cases into \textit{Auto-Supported}, \textit{Human-in-the-Loop}, or \textit{Abstain/Refer} \cite{geifman2017selective}.
 \end{enumerate}
+The remainder of this paper is organized as follows: Section~II reviews related work, Section~III details the NeuroVerify methodology, Section~IV specifies the experimental setup and blinded audit protocol, Section~V analyzes empirical and ablation results, Section~VI discusses limitations and clinical safeguards, and Section~VII concludes.
 
 \section{Related Work}
 \subsection{Dementia MRI Classification and Data Leakage}
@@ -59,11 +81,30 @@ Transfer learning with VGG \cite{simonyan2015vgg} and ResNet \cite{he2016resnet}
 Modern deep networks are systematically overconfident relative to empirical accuracy \cite{guo2017calibration}. Validation-fitted temperature scaling offers a simple, accuracy-preserving post-hoc remedy that improves expected calibration error (ECE) and negative log-likelihood (NLL). Meanwhile, visual explanations from Grad-CAM \cite{selvaraju2017gradcam} require quantitative verification via pixel perturbation curves (deletion and insertion AUCs) \cite{petsiuk2018rise} and anatomical overlap checks rather than qualitative cherry-picking.
 
 \subsection{Medical RAG, Claim Verification, and Selective Triage}
-Retrieval-augmented generation (RAG) anchors LLM outputs to authoritative external documents \cite{lewis2020rag}, yet unverified RAG outputs can still introduce unsupported extrapolations. Atomic claim decomposition paired with natural language inference (NLI) scoring enables fine-grained factual auditing \cite{min2023factscore,laurer2024deberta}. In safety-critical healthcare workflows, coupling calibrated predictive uncertainty with abstention mechanisms allows automated systems to maintain high precision on accepted cases while deferring ambiguous inputs to specialists \cite{geifman2017selective}.
+Retrieval-augmented generation (RAG) anchors LLM outputs to authoritative external documents \cite{lewis2020rag}, yet unverified RAG outputs can still introduce unsupported extrapolations. Atomic claim decomposition paired with natural language inference (NLI) scoring enables fine-grained factual auditing \cite{min2023factscore,laurer2024deberta}. In safety-critical healthcare workflows, coupling calibrated predictive uncertainty with abstention mechanisms allows automated systems to maintain high precision on accepted cases while deferring ambiguous inputs to specialists \cite{geifman2017selective}. Table~\ref{tab:related} contrasts NeuroVerify against these prior lines of work across leakage prevention, calibration, spatial faithfulness, closed-loop verification, and triage.
+
+\begin{table*}[t]
+\centering
+\caption{Comparison of NeuroVerify Against Related Literature}
+\label{tab:related}
+{\footnotesize
+\begin{tabular}{@{}p{0.18\textwidth}p{0.34\textwidth}p{0.42\textwidth}@{}}
+\toprule
+\textbf{Study} & \textbf{Primary Focus / Limitation Addressed} & \textbf{NeuroVerify Extension} \\
+\midrule
+Wen et al. (2020) \cite{wen2020leakage} & Audited AD CNN slice-level data leakage and duplicate inflation. & Enforces patient-disjoint \texttt{StratifiedGroupKFold} splits plus MD5 and 64-bit pHash slice deduplication. \\
+Guo et al. (2017) \cite{guo2017calibration} & Introduced post-hoc temperature scaling for general vision classifiers. & Validates temperature scaling on 3-class patient-disjoint MRI staging and couples calibrated $P$ to triage gates. \\
+Selvaraju et al. (2017) \cite{selvaraju2017gradcam}; Petsiuk et al. (2018) \cite{petsiuk2018rise} & Proposed Grad-CAM saliency and perturbation AUC without anatomical bounds. & Pairs deletion/insertion AUCs with Otsu intracranial attention overlap $X \in [0, 1]$. \\
+Lewis et al. (2020) \cite{lewis2020rag}; Min et al. (2023) \cite{min2023factscore} & Proposed open-domain RAG and post-hoc atomic fact scoring without feedback. & Adds closed-loop DeBERTa-v3 NLI verification with bounded 2-retry self-correction and a blinded dual-annotator audit. \\
+Geifman \& El-Yaniv (2017) \cite{geifman2017selective} & Formulated selective prediction using model confidence alone. & Combines calibrated $P$, spatial overlap $X$, and textual verification $V$ into $R = 0.4P + 0.3X + 0.3V$. \\
+\bottomrule
+\end{tabular}
+}
+\end{table*}
 
 \begin{figure*}[t]
     \centering
-    \includegraphics[width=\textwidth]{fig1_architecture.png}
+    \includegraphics[width=0.88\textwidth]{fig1_architecture.png}
     \caption{Overview of the NeuroVerify pipeline integrating leak-free OASIS-1 preprocessing, multi-seed CNN training, validation-fitted temperature scaling ($P$), Grad-CAM spatial faithfulness ($X$), FAISS guideline RAG, \texttt{qwen/qwen3.8-27b} note generation, DeBERTa-v3 NLI verification ($V$) with bounded 2-retry self-correction, and three-tier selective triage.}
     \label{fig:arch}
 \end{figure*}
@@ -94,7 +135,7 @@ We summarize spatial focus across a $3\times 3$ grid and compute 10-step Deletio
 \subsection{Guideline FAISS RAG and Clinical Analyst}
 Two authoritative clinical reference documents are ingested into our retrieval store: the \textit{WHO Guidelines on Risk Reduction of Cognitive Decline and Dementia} (2019) \cite{who2019dementia} and the \textit{NIA-AA Research Framework} (Jack et al., 2018) \cite{jack2018niaaa}. Extracted PDF pages are segmented into 350-word chunks with 50-word overlap ($233$ page-attributed chunks), embedded with \texttt{BAAI/bge-small-en-v1.5} ($d=384$) \cite{xiao2023bge}, L2-normalized, and indexed in a FAISS \texttt{IndexFlatIP} cosine index \cite{johnson2021faiss}. For each test case, the query incorporates the predicted impairment class, calibrated confidence $P$, intracranial overlap $X$, and $3\times 3$ focus summary to retrieve top-$k=5$ guideline chunks.
 
-A clinical analyst powered by \texttt{qwen/qwen3.8-27b} (via Groq API, deterministic temperature $0.0$, max $512$ tokens) generates concise 3--6 sentence non-diagnostic triage notes on a stratified $N=80$ test subset (from primary model \texttt{vgg16\_finetuned}, seed 42) under two conditions: \texttt{no\_rag} (MRI/Grad-CAM/demographics only) and \texttt{with\_rag} (augmented with top-5 `[Source, p.X]` passages).
+A clinical analyst powered by \texttt{qwen/qwen3.8-27b} (via Groq API, deterministic temperature $0.0$, max $512$ tokens) generates concise 3--6 sentence non-diagnostic triage notes on a stratified $N=80$ test subset (from primary model \texttt{vgg16\_finetuned}, seed 42) under two conditions: \texttt{no\_rag} (MRI/Grad-CAM/demographics only) and \texttt{with\_rag} (augmented with top-5 \texttt{[Source, p.X]} passages).
 
 \subsection{Atomic DeBERTa-v3 NLI Verification and Bounded Retries}
 Each generated note is decomposed into atomic sentences $\{s_1, \dots, s_m\}$ \cite{min2023factscore} and verified using \texttt{MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli} \cite{laurer2024deberta} against a premise set consisting of the structured patient/imaging fact string plus retrieved guideline chunks (for \texttt{with\_rag}). Claim $s_j$ is labeled \texttt{SUPPORTED} if $\max_p e(p, s_j) \ge 0.50$ and exceeds $\max_p c(p, s_j)$, \texttt{CONTRADICTED} if $\max_p c(p, s_j) \ge 0.50$, and \texttt{UNSUPPORTED} otherwise. The report verification score is:
@@ -116,7 +157,7 @@ where $P$, $X$, and $V$ all share unit $[0, 1]$ scaling. Using default confidenc
 \end{itemize}
 
 \section{Experimental Setup and Audit Protocol}
-All training and local inference ran on an NVIDIA GeForce GTX 1650 (4~GB VRAM) in FP32 precision (\texttt{use\_amp=false}, batch size 16, 25 max epochs, early stopping patience 7 on validation Macro-F1) across three fixed seeds $\{42, 123, 456\}$. Model-specific learning rates were tuned on validation splits: $10^{-3}$ for \texttt{baseline\_cnn}; $5\times 10^{-4}$ head warmup / $3\times 10^{-5}$ \texttt{layer4} fine-tuning for \texttt{resnet50}; $10^{-4}$ for \texttt{vgg16\_frozen}; and $2\times 10^{-5}$ (\texttt{features[24:]}) with $10^{-4}$ (\texttt{classifier}) for \texttt{vgg16\_finetuned}.
+All training and local inference ran on an NVIDIA GeForce GTX 1650 (4~GB VRAM) in FP32 precision (\texttt{use\_amp=false}, batch size 16, 25 max epochs, early stopping patience 7 on validation Macro-F1) across three fixed seeds $\{42, 123, 456\}$. The software environment comprised Python 3.14.3, PyTorch 2.15.0+cu132, \texttt{torchvision} 0.29.2+cu132, \texttt{transformers} 5.26.0, \texttt{sentence-transformers} 6.3.0, \texttt{faiss-cpu} 1.16.1, and \texttt{scikit-learn} 1.9.1, with Groq API inference for \texttt{qwen/qwen3.8-27b} executed in December 2026. Model-specific learning rates were tuned on validation splits: $10^{-3}$ for \texttt{baseline\_cnn}; $5\times 10^{-4}$ head warmup / $3\times 10^{-5}$ \texttt{layer4} fine-tuning for \texttt{resnet50}; $10^{-4}$ for \texttt{vgg16\_frozen}; and $2\times 10^{-5}$ (\texttt{features[24:]}) with $10^{-4}$ (\texttt{classifier}) for \texttt{vgg16\_finetuned}.
 
 To eliminate circular self-evaluation by the NLI verifier, we conducted a blinded two-annotator human audit over $N=588$ atomic claims drawn from 60 stratified cases (286 \texttt{no\_rag} claims and 302 \texttt{with\_rag\_final} claims). Both conditions were shuffled into a single sheet (\texttt{sample\_to\_label.csv}) stripped of condition tags and NLI scores, paired with identical retrieved guideline excerpts (450-character visible snippet windows) and \texttt{patient\_mri\_inputs}. Two independent annotators labeled all 588 claims under the 3-class rubric (\texttt{SUPPORTED}, \texttt{UNSUPPORTED}, \texttt{CONTRADICTED}), applying strict literal grounding (Annotator 1) and standard clinical-audit grounding (Annotator 2). Agreement was quantified via unweighted Cohen's $\kappa$ \cite{cohen1960kappa}, and NLI verifier precision, recall, and F1 were evaluated against conservative consensus labels.
 
@@ -126,6 +167,8 @@ To eliminate circular self-evaluation by the NLI verifier, we conducted a blinde
 \centering
 \caption{Three-Seed Classification, Temperature-Scaled Calibration, and Grad-CAM Faithfulness on Locked OASIS-1 Test Set ($N=133$, Seeds 42, 123, 456)}
 \label{tab:models}
+{\footnotesize
+\resizebox{\textwidth}{!}{
 \begin{tabular}{lcccccccccc}
 \toprule
 \textbf{Model} & \textbf{Seed 42} & \textbf{3-Seed Acc (\%)} & \textbf{95\% CI} & \textbf{Macro-F1} & \textbf{AUC} & \textbf{Mean $T$} & \textbf{ECE (Uncal $\rightarrow$ Cal)} & \textbf{NLL (Uncal $\rightarrow$ Cal)} & \textbf{Overlap $X$} & \textbf{Del / Ins AUC} \\
@@ -136,6 +179,8 @@ To eliminate circular self-evaluation by the NLI verifier, we conducted a blinde
 \texttt{vgg16\_finetuned} & \textbf{79/133} & \textbf{59.15 $\pm$ 3.39} & [51.13, 66.92] & \textbf{0.506 $\pm$ 0.053} & \textbf{0.764} & 2.687 & \textbf{0.186 $\rightarrow$ 0.089} & \textbf{1.087 $\rightarrow$ 0.821} & 0.184 & \textbf{0.646 / 0.663} \\
 \bottomrule
 \end{tabular}
+}
+}
 \end{table*}
 
 \subsection{Vision Classification, Calibration, and Grad-CAM}
@@ -143,25 +188,25 @@ Table~\ref{tab:models} summarizes multi-seed classification, calibration, and ex
 
 For the best single run (\texttt{vgg16\_finetuned}, seed 456, $83/133 = 62.41\%$), per-class recall is $88.57\%$ ($62/70$, precision $0.653$, F1 $0.752$) for \textit{Non-Demented}, $30.23\%$ ($13/43$, precision $0.650$, F1 $0.413$) for \textit{Very Mild Impairment}, and $40.00\%$ ($8/20$, precision $0.444$, F1 $0.421$) for \textit{Mild-to-Moderate Impairment}, confirming non-trivial predictions across all three classes despite severe anatomical overlap at the CDR 0.5 boundary (Fig.~\ref{fig:roc_cm}).
 
-Validation-fitted temperature scaling yields its strongest calibration benefit on \texttt{vgg16\_finetuned} ($T=2.687$ mean), cutting ECE from $0.1862$ to $0.0885$ (a 52.5\% reduction) and NLL from $1.0871$ to $0.8212$ (Fig.~\ref{fig:reliability}). Conversely, \texttt{baseline\_cnn} underfits and yields $T=0.785$, slightly worsening ECE ($0.1581 \rightarrow 0.1703$). On Grad-CAM faithfulness, \texttt{vgg16\_finetuned} achieves higher insertion AUC ($0.663$ vs.\ $0.456$) than \texttt{vgg16\_frozen} alongside lower intracranial overlap ($X=0.184$ vs.\ $0.289$), highlighting the importance of inspecting qualitative overlays (Fig.~\ref{fig:gradcam}).
-
-\begin{figure}[t]
+\begin{figure*}[t]
     \centering
-    \includegraphics[width=\columnwidth]{fig2_roc_cm.png}
+    \includegraphics[width=0.90\textwidth]{fig2_roc_cm.png}
     \caption{One-vs-Rest ROC curves and $3\times 3$ confusion matrix for \texttt{vgg16\_finetuned} (seed 42, $N=133$, accuracy $79/133 = 59.40\%$, macro-AUC $= 0.764$ across seeds).}
     \label{fig:roc_cm}
-\end{figure}
+\end{figure*}
+
+Validation-fitted temperature scaling yields its strongest 3-seed mean calibration improvement in Table~\ref{tab:models} on \texttt{vgg16\_finetuned} ($T=2.687$ mean), cutting mean ECE from $0.1862$ to $0.0885$ (a 52.5\% reduction) and mean NLL from $1.0871$ to $0.8212$; on the representative seed-42 run plotted in Fig.~\ref{fig:reliability}, temperature scaling yields $T=1.50$, lowering ECE from $0.096$ to $0.065$ and NLL from $0.839$ to $0.827$. Conversely, \texttt{baseline\_cnn} underfits and yields $T=0.785$, slightly worsening ECE ($0.1581 \rightarrow 0.1703$). On Grad-CAM faithfulness, \texttt{vgg16\_finetuned} achieves higher insertion AUC ($0.663$ vs.\ $0.456$) than \texttt{vgg16\_frozen} alongside lower intracranial overlap ($X=0.184$ vs.\ $0.289$), highlighting the importance of inspecting qualitative overlays (Fig.~\ref{fig:gradcam}).
 
 \begin{figure}[t]
     \centering
     \includegraphics[width=\columnwidth]{fig3_reliability.png}
-    \caption{Reliability diagram for \texttt{vgg16\_finetuned} (seed 42) before vs.\ after validation-fitted temperature scaling ($T=1.50$, ECE $0.096 \rightarrow 0.065$, NLL $0.839 \rightarrow 0.827$).}
+    \caption{Reliability diagram for \texttt{vgg16\_finetuned} (seed 42) before vs.\ after validation-fitted temperature scaling ($T=1.50$, ECE $0.096 \rightarrow 0.065$, NLL $0.839 \rightarrow 0.827$; representative single-seed run; 3-seed averages are reported in Table~\ref{tab:models}).}
     \label{fig:reliability}
 \end{figure}
 
 \begin{figure*}[t]
     \centering
-    \includegraphics[width=\textwidth]{fig4_gradcam_samples.png}
+    \includegraphics[width=0.88\textwidth]{fig4_gradcam_samples.png}
     \caption{Representative Grad-CAM overlays across correct and misclassified test slices for \texttt{vgg16\_frozen} and \texttt{vgg16\_finetuned} (seed 42), displaying intracranial overlap $X$.}
     \label{fig:gradcam}
 \end{figure*}
@@ -177,6 +222,8 @@ Our blinded dual-annotator audit across $588$ claims ($60$ cases) confirms $82.1
 \centering
 \caption{Six-Stage End-to-End Ablation ($N=80$ Cases) and Blinded Dual-Annotator Human Audit ($N=588$ Claims, $\kappa = 0.702$)}
 \label{tab:ablation}
+{\footnotesize
+\resizebox{\textwidth}{!}{
 \begin{tabular}{lccccl}
 \toprule
 \textbf{Pipeline Variant} & \textbf{Claims} & \textbf{NLI Flagged (\%)} & \textbf{Human Non-Supported} & \textbf{R@5 / Mean $V$} & \textbf{Key Outcome} \\
@@ -189,24 +236,30 @@ Our blinded dual-annotator audit across $588$ claims ($60$ cases) confirms $82.1
 (6) + 3-Tier Selective Triage (Tier 1) & 407 & \textbf{43.49\%} & \textbf{116/302 (38.41\%)} & 0.960 / \textbf{0.631} & Tier 1 Cov = 16.25\%, MRI Acc = \textbf{76.92\%} \\
 \bottomrule
 \end{tabular}
+}
+}
 \end{table*}
 
 \subsection{Three-Tier Selective Triage and Risk-Coverage Tradeoff}
-Table~\ref{tab:triage} reports the operational routing breakdown at default thresholds ($\tau_P=0.70, \tau_V=0.50$). Overall MRI accuracy on the $80$-case subset is $56.25\%$ ($45/80$, mean $R=0.460$). NeuroVerify routes $13/80$ ($16.25\%$) cases into \textit{Tier 1: Auto-Supported}, elevating MRI accuracy to $76.92\%$ ($10/13$, mean $P=0.842$, mean $V=0.631$, mean $R=0.587$). The remaining $67/80$ ($83.75\%$) uncertain cases ($P < 0.70$, accuracy $52.24\%$) are safely routed to \textit{Tier 3: Abstain/Refer}. Sweeping $\tau_P \in \{0.60, 0.70, 0.80, 0.85, 0.90\}$ traces a clear risk-coverage frontier (Fig.~\ref{fig:risk_cov}): at $\tau_P=0.60$, Tier 1 covers $21.25\%$ ($17/80$) at $70.59\%$ accuracy with $3$ cases entering Tier 2; tightening to $\tau_P=0.80$ reduces Tier 1 coverage to $10.00\%$ ($8/80$) while increasing Tier 1 accuracy to $87.50\%$ ($12.50\%$ error risk).
+Table~\ref{tab:triage} reports the operational routing breakdown at default thresholds ($\tau_P=0.70, \tau_V=0.50$). Overall MRI accuracy on the $80$-case subset is $56.25\%$ ($45/80$, mean $R=0.460$). NeuroVerify routes $13/80$ ($16.25\%$) cases into \textit{Tier 1: Auto-Supported}, elevating MRI accuracy to $76.92\%$ ($10/13$, mean $P=0.842$, mean $X=0.203$, mean $V=0.631$, mean $R=0.587$). The remaining $67/80$ ($83.75\%$) uncertain cases ($P < 0.70$, accuracy $52.24\%$, mean $P=0.488$, mean $X=0.248$, mean $V=0.551$, mean $R=0.435$) are safely routed to \textit{Tier 3: Abstain/Refer}. Sweeping $\tau_P \in \{0.60, 0.70, 0.80, 0.85, 0.90\}$ traces a clear risk-coverage frontier (Fig.~\ref{fig:risk_cov}): at $\tau_P=0.60$, Tier 1 covers $21.25\%$ ($17/80$) at $70.59\%$ accuracy with $3$ cases entering Tier 2; tightening to $\tau_P=0.80$ reduces Tier 1 coverage to $10.00\%$ ($8/80$) while increasing Tier 1 accuracy to $87.50\%$ ($12.50\%$ error risk).
 
 \begin{table}[t]
 \centering
 \caption{Three-Tier Selective Triage Breakdown ($N=80$, $\tau_P=0.70$, $\tau_V=0.50$)}
 \label{tab:triage}
-\begin{tabular}{lccccc}
+{\footnotesize
+\resizebox{\columnwidth}{!}{
+\begin{tabular}{lcccccc}
 \toprule
-\textbf{Triage Tier} & \textbf{Count (\%)} & \textbf{MRI Acc} & \textbf{Mean $R$} & \textbf{Mean $P$} & \textbf{Mean $V$} \\
+\textbf{Triage Tier} & \textbf{Count (\%)} & \textbf{MRI Acc} & \textbf{Mean $R$} & \textbf{Mean $P$} & \textbf{Mean $X$} & \textbf{Mean $V$} \\
 \midrule
-Tier 1: Auto-Supported & 13 (16.25\%) & \textbf{76.92\%} & 0.587 & 0.842 & 0.631 \\
-Tier 2: Human Review   & 0 (0.00\%)   & --               & --    & --    & --    \\
-Tier 3: Abstain/Refer  & 67 (83.75\%) & 52.24\%          & 0.435 & 0.488 & 0.551 \\
+Tier 1: Auto-Supported & 13 (16.25\%) & \textbf{76.92\%} & 0.587 & 0.842 & 0.203 & 0.631 \\
+Tier 2: Human Review   & 0 (0.00\%)   & --               & --    & --    & --    & --    \\
+Tier 3: Abstain/Refer  & 67 (83.75\%) & 52.24\%          & 0.435 & 0.488 & 0.248 & 0.551 \\
 \bottomrule
 \end{tabular}
+}
+}
 \end{table}
 
 \begin{figure}[t]
@@ -219,10 +272,12 @@ Tier 3: Abstain/Refer  & 67 (83.75\%) & 52.24\%          & 0.435 & 0.488 & 0.551
 \section{Discussion, Limitations, and Future Work}
 Our patient-disjoint accuracy ($59.15\%$ 3-seed mean for \texttt{vgg16\_finetuned}) stands in sharp contrast to studies reporting $>90\%$ accuracy under leaky slice-level splits \cite{wen2020leakage}. Because early prodromal Alzheimer's pathology (CDR 0.5, \textit{Very Mild Impairment}, $30.23\%$ recall on seed 456) exhibits subtle structural atrophy across 2D axial slices, high-confidence autonomous prediction is inappropriate for most scans. NeuroVerify turns this limitation into a quantifiable safety property: abstaining on $83.75\%$ of low-confidence scans raises accepted Tier 1 accuracy from $56.25\%$ to $76.92\%$ at $\tau_P=0.70$ and $87.50\%$ at $\tau_P=0.80$.
 
+Crucially, a high NLI verification score ($V$) measures \textit{textual grounding} against retrieved guideline excerpts and structured patient inputs, \textbf{not} ground-truth \textit{diagnostic correctness} of the underlying MRI stage. A Tier~1 Auto-Supported report can therefore be factually faithful to the supplied model output and guideline text while describing a misclassified scan (a $23.08\%$ MRI error rate at $\tau_P=0.70$ and $12.50\%$ at $\tau_P=0.80$), making clinician sign-off mandatory prior to any clinical action.
+
 Four technical limitations remain open for future work:
 \begin{enumerate}
     \item \textbf{2D Axial Slices vs.\ 3D Volumetric Modeling:} Extracting 2D mid-brain slices on 4~GB VRAM omits superior/inferior cortical and volumetric hippocampal cues; 3D CNNs or vision transformers with explicit hippocampal segmentation should improve CDR 0.5 sensitivity.
-    \item \textbf{Excerpt Truncation in Blinded Audits:} Truncating retrieved chunks to 450 characters in the blinded human-audit sheet caused otherwise valid paraphrases (e.g., citing NIA-AA p.6 for `(N)` neurodegeneration) to be marked unsupported when the defining sentence lay beyond character 450.
+    \item \textbf{Excerpt Truncation in Blinded Audits:} Truncating retrieved chunks to 450 characters in the blinded human-audit sheet caused otherwise valid paraphrases (e.g., citing NIA-AA p.6 for \texttt{(N)} neurodegeneration) to be marked unsupported when the defining sentence lay beyond character 450.
     \item \textbf{Moderate NLI Verifier Recall:} DeBERTa-v3 reached $\text{F1}=0.716$ ($\text{Recall}=0.675$) against human judgments; biomedical-domain NLI fine-tuning can further reduce missed extrapolations.
     \item \textbf{Single-Cohort Research Prototype:} Validation was restricted to OASIS-1 without external multi-center ADNI testing or clinical neurologist adjudication; all outputs remain strictly for research-only decision-support triage.
 \end{enumerate}
@@ -231,8 +286,9 @@ Four technical limitations remain open for future work:
 We presented \textbf{NeuroVerify}, a reproducible, patient-disjoint MRI triage and evidence-grounding framework combining calibrated CNN staging, perturbation-audited Grad-CAM explanations, WHO/NIA-AA FAISS retrieval, \texttt{qwen/qwen3.8-27b} note synthesis, DeBERTa-v3 NLI bounded retries, and selective abstention. Across locked OASIS-1 test splits and a blinded 588-claim dual-annotator audit ($\kappa = 0.702$), NeuroVerify halves model calibration error (ECE $0.186 \rightarrow 0.089$), reduces human-audited unsupported claims from $89.51\%$ to $38.41\%$, and isolates high-reliability Tier 1 cases at $76.92\%$--$87.50\%$ accuracy while safely deferring uncertain scans.
 
 \section*{Code and Data Availability}
-The complete pipeline, configuration files, and test suite are maintained in the project repository; OASIS-1 MRI volumes and official WHO (2019) / NIA-AA (2018) PDFs are obtained from their respective public sources as documented in \texttt{DATA\_PROVENANCE.md}.
+The complete pipeline, configuration files, and test suite are available at \url{https://github.com/praveen28-dev/MedIntel-AI}; OASIS-1 MRI volumes and official WHO (2019) / NIA-AA (2018) PDFs are obtained from their respective public sources as documented in \texttt{DATA\_PROVENANCE.md}.
 
+\balance
 \bibliographystyle{IEEEtran}
 \bibliography{references}
 

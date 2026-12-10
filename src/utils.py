@@ -136,7 +136,7 @@ def resolve_class_label(
             return cls
     if aliases:
         for alias_k, alias_v in aliases.items():
-            if alias_k.lower().replace("_", "").replace("-", "").replace(" ", "") == lowered:
+            if alias_k.lower().replace("_", "").replace("-", "").replace(" ", "") == lowered and alias_v in classes:
                 return alias_v
     return None
 

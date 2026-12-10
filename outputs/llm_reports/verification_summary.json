@@ -1,0 +1,28 @@
+{
+  "no_rag": {
+    "n_cases": 80,
+    "total_claims": 380,
+    "supported_claims": 125,
+    "flagged_unsupported_or_contradicted": 255,
+    "flagged_rate": 0.6710526315789473,
+    "mean_verification_score": 0.33395833333333336
+  },
+  "with_rag_retry0": {
+    "n_cases": 80,
+    "total_claims": 395,
+    "supported_claims": 101,
+    "flagged_unsupported_or_contradicted": 294,
+    "flagged_rate": 0.7443037974683544,
+    "mean_verification_score": 0.2533333333333333
+  },
+  "with_rag_final": {
+    "n_cases": 80,
+    "total_claims": 407,
+    "supported_claims": 230,
+    "flagged_unsupported_or_contradicted": 177,
+    "flagged_rate": 0.4348894348894349,
+    "mean_verification_score": 0.5639583333333332
+  },
+  "cases_initially_below_tau_v": 70,
+  "cases_recovered_by_retries": 45
+}

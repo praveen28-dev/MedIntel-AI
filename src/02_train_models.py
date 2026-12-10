@@ -282,22 +282,33 @@ def train_single_run(
 
     batch_size = int(train_cfg["batch_size"])
     num_workers = int(train_cfg.get("num_workers", 0))
-    pin_mem = device.type == "cuda"
+    # Disable pin_memory when num_workers == 0 (avoids page-locked physical RAM exhaustion on 8GB Windows hosts)
+    pin_mem = (device.type == "cuda") and (num_workers > 0)
 
     train_loader = DataLoader(train_ds, batch_size=batch_size, shuffle=True, num_workers=num_workers, pin_memory=pin_mem)
     val_loader = DataLoader(val_ds, batch_size=batch_size, shuffle=False, num_workers=num_workers, pin_memory=pin_mem)
     test_loader = DataLoader(test_ds, batch_size=batch_size, shuffle=False, num_workers=num_workers, pin_memory=pin_mem)
 
     model = build_model(model_name, num_classes=num_classes, model_cfg=model_cfg, pretrained=pretrained).to(device)
+    gc.collect()
     weights = compute_class_weights(df_train, num_classes, device) if train_cfg.get("use_class_weights", True) else None
     criterion = nn.CrossEntropyLoss(weight=weights)
 
+    wd = float(model_cfg.get("weight_decay", 1e-4))
     if model_name == "resnet50":
-        lr = float(model_cfg.get("head_lr", 1e-4))
+        lr = float(model_cfg.get("head_lr", 5e-4))
+        optimizer = torch.optim.AdamW(filter(lambda p: p.requires_grad, model.parameters()), lr=lr, weight_decay=wd)
+    elif model_name == "vgg16_finetuned" and "head_lr" in model_cfg:
+        feat_lr = float(model_cfg.get("lr", 2e-5))
+        head_lr = float(model_cfg.get("head_lr", 1e-4))
+        param_groups = [
+            {"params": [p for p in model.features.parameters() if p.requires_grad], "lr": feat_lr},
+            {"params": [p for p in model.classifier.parameters() if p.requires_grad], "lr": head_lr},
+        ]
+        optimizer = torch.optim.AdamW(param_groups, weight_decay=wd)
     else:
         lr = float(model_cfg.get("lr", 1e-4))
-    wd = float(model_cfg.get("weight_decay", 1e-4))
-    optimizer = torch.optim.AdamW(filter(lambda p: p.requires_grad, model.parameters()), lr=lr, weight_decay=wd)
+        optimizer = torch.optim.AdamW(filter(lambda p: p.requires_grad, model.parameters()), lr=lr, weight_decay=wd)
 
     use_amp = bool(train_cfg.get("use_amp", True)) and device.type == "cuda"
     scaler = torch.amp.GradScaler("cuda", enabled=True) if use_amp else None
@@ -305,6 +316,9 @@ def train_single_run(
     epochs = int(train_cfg["epochs"])
     patience = int(train_cfg.get("patience", 6))
     warmup_epochs = int(model_cfg.get("head_warmup_epochs", 0)) if model_name == "resnet50" else 0
+    scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(
+        optimizer, T_max=max(1, epochs - warmup_epochs), eta_min=1e-6
+    )
 
     ckpt_path = ensure_dir(cfg["paths"]["checkpoints_dir"]) / f"{model_name}_seed{seed}.pt"
     best_val_f1 = -1.0
@@ -314,13 +328,21 @@ def train_single_run(
     for epoch in range(1, epochs + 1):
         if model_name == "resnet50" and warmup_epochs > 0 and epoch == warmup_epochs + 1:
             unfreeze_resnet_stage(model, model_cfg.get("unfreeze_layer", "layer4"))
-            ft_lr = float(model_cfg.get("finetune_lr", 1e-5))
+            ft_lr = float(model_cfg.get("finetune_lr", 3e-5))
+            head_ft_lr = float(model_cfg.get("head_finetune_lr", max(ft_lr * 3.0, 1e-4)))
+            unfreeze_name = model_cfg.get("unfreeze_layer", "layer4")
+            backbone_params = [
+                p for n, p in model.named_parameters() if p.requires_grad and not n.startswith("fc.")
+            ]
+            fc_params = [p for p in model.fc.parameters() if p.requires_grad]
             optimizer = torch.optim.AdamW(
-                filter(lambda p: p.requires_grad, model.parameters()),
-                lr=ft_lr,
+                [{"params": backbone_params, "lr": ft_lr}, {"params": fc_params, "lr": head_ft_lr}],
                 weight_decay=wd,
             )
-            logger.info(f"[{model_name} seed={seed}] Epoch {epoch}: Unfroze {model_cfg.get('unfreeze_layer', 'layer4')} at lr={ft_lr}")
+            scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(
+                optimizer, T_max=max(1, epochs - warmup_epochs), eta_min=1e-6
+            )
+            logger.info(f"[{model_name} seed={seed}] Epoch {epoch}: Unfroze {unfreeze_name} at lr={ft_lr}, fc at lr={head_ft_lr}")
 
         model.train()
         running_loss = 0.0
@@ -342,6 +364,8 @@ def train_single_run(
                 optimizer.step()
             running_loss += float(loss.item()) * x.size(0)
 
+        if not (model_name == "resnet50" and epoch <= warmup_epochs):
+            scheduler.step()
         val_out = evaluate_loader(model, val_loader, criterion, device, num_classes)
         train_loss = running_loss / max(1, len(train_ds))
         logger.info(
@@ -373,9 +397,18 @@ def train_single_run(
                 logger.info(f"[{model_name} seed={seed}] Early stopping at epoch {epoch}.")
                 break
 
+    # Free optimizer/scaler states before loading best checkpoint to minimize peak RAM/VRAM
+    del optimizer, scheduler, scaler
+    gc.collect()
+    if torch.cuda.is_available():
+        torch.cuda.empty_cache()
+
     # Load best checkpoint for final val/test logit export
-    checkpoint = torch.load(ckpt_path, map_location=device, weights_only=True)
+    checkpoint = torch.load(ckpt_path, map_location="cpu", weights_only=True)
+    best_epoch = int(checkpoint["epoch"])
     model.load_state_dict(checkpoint["state_dict"])
+    del checkpoint
+    gc.collect()
 
     final_val = evaluate_loader(model, val_loader, criterion, device, num_classes)
     final_test = evaluate_loader(model, test_loader, criterion, device, num_classes)
@@ -387,7 +420,7 @@ def train_single_run(
     summary = {
         "model_name": model_name,
         "seed": seed,
-        "best_epoch": int(checkpoint["epoch"]),
+        "best_epoch": best_epoch,
         "val_correct": final_val["correct"],
         "val_total": final_val["total"],
         "val_accuracy": final_val["accuracy"],
@@ -401,11 +434,45 @@ def train_single_run(
         f"FINAL [{model_name} seed={seed}] Test Acc: {final_test['correct']}/{final_test['total']} "
         f"({final_test['accuracy']*100:.2f}%), Macro-F1: {final_test['macro_f1']:.4f}"
     )
-    del model, optimizer, scaler
+    del model, criterion, train_loader, val_loader, test_loader, train_ds, val_ds, test_ds, final_val, final_test
     gc.collect()
     if torch.cuda.is_available():
         torch.cuda.empty_cache()
     return summary
+
+
+def summarize_existing_run(cfg: Dict[str, Any], model_name: str, seed: int) -> Optional[Dict[str, Any]]:
+    """Return summary dict from already-saved checkpoint and val/test CSVs, or None if incomplete."""
+    pred_dir = Path(cfg["paths"]["predictions_dir"])
+    ckpt_path = Path(cfg["paths"]["checkpoints_dir"]) / f"{model_name}_seed{seed}.pt"
+    val_csv = pred_dir / f"{model_name}_seed{seed}_val.csv"
+    test_csv = pred_dir / f"{model_name}_seed{seed}_test.csv"
+    if not (ckpt_path.exists() and val_csv.exists() and test_csv.exists()):
+        return None
+
+    num_classes = len(cfg["data"]["classes"])
+    df_v = pd.read_csv(val_csv)
+    df_t = pd.read_csv(test_csv)
+    yt_v, yp_v = df_v["y_true"].to_numpy(), df_v["y_pred"].to_numpy()
+    yt_t, yp_t = df_t["y_true"].to_numpy(), df_t["y_pred"].to_numpy()
+    ckpt = torch.load(ckpt_path, map_location="cpu", weights_only=True)
+    best_epoch = int(ckpt["epoch"])
+    del ckpt
+    gc.collect()
+
+    return {
+        "model_name": model_name,
+        "seed": seed,
+        "best_epoch": best_epoch,
+        "val_correct": int(np.sum(yt_v == yp_v)),
+        "val_total": int(len(yt_v)),
+        "val_accuracy": float(np.mean(yt_v == yp_v)),
+        "val_macro_f1": compute_macro_f1(yt_v, yp_v, num_classes),
+        "test_correct": int(np.sum(yt_t == yp_t)),
+        "test_total": int(len(yt_t)),
+        "test_accuracy": float(np.mean(yt_t == yp_t)),
+        "test_macro_f1": compute_macro_f1(yt_t, yp_t, num_classes),
+    }
 
 
 def main() -> None:
@@ -414,6 +481,8 @@ def main() -> None:
     parser.add_argument("--models", nargs="+", default=None)
     parser.add_argument("--seeds", nargs="+", type=int, default=None)
     parser.add_argument("--no-pretrained", action="store_true", help="Disable ImageNet pretrained weights (e.g. offline tests)")
+    parser.add_argument("--skip-existing", action="store_true", help="Skip (model, seed) runs whose checkpoint and val/test CSVs already exist")
+    parser.add_argument("--force", action="store_true", help="Force re-training even when --skip-existing is set")
     args = parser.parse_args()
 
     cfg = load_config(args.config)
@@ -428,6 +497,12 @@ def main() -> None:
     summaries: List[Dict[str, Any]] = []
     for m in models_to_run:
         for s in seeds_to_run:
+            if args.skip_existing and not args.force:
+                existing = summarize_existing_run(cfg, m, int(s))
+                if existing is not None:
+                    logger.info(f"Skipping existing [{m} seed={s}] (val/test CSVs & checkpoint found).")
+                    summaries.append(existing)
+                    continue
             res = train_single_run(
                 cfg,
                 model_name=m,

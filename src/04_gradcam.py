@@ -240,8 +240,10 @@ def run_gradcam_for_model(
         raise FileNotFoundError(f"Checkpoint not found: {ckpt_path}")
 
     model = train_mod.build_model(model_name, num_classes=num_classes, model_cfg=model_cfg, pretrained=False).to(device)
-    ckpt = torch.load(ckpt_path, map_location=device, weights_only=True)
+    ckpt = torch.load(ckpt_path, map_location="cpu", weights_only=True)
     model.load_state_dict(ckpt["state_dict"])
+    del ckpt
+    gc.collect()
     model.eval()
 
     target_layer = find_target_layer(model, model_name)
@@ -301,6 +303,8 @@ def run_gradcam_for_model(
         cam_extractor.remove()
         del model
         gc.collect()
+        if torch.cuda.is_available():
+            torch.cuda.empty_cache()
 
     df_out = pd.DataFrame(rows)
     out_csv = gradcam_dir / f"{model_name}_seed{seed}_gradcam.csv"

@@ -1,0 +1,7 @@
+{
+  "embedding_model": "BAAI/bge-small-en-v1.5",
+  "embedding_dim": 384,
+  "num_chunks": 233,
+  "index_path": "index/faiss_guidelines.index",
+  "chunks_metadata_path": "index/chunks_metadata.jsonl"
+}

@@ -16,6 +16,7 @@ import torch
 from dotenv import load_dotenv
 
 from utils import (
+    append_jsonl,
     ensure_dir,
     get_device,
     load_config,
@@ -247,34 +248,99 @@ def run_verifier(cfg: Dict[str, Any], max_retries: Optional[int] = None) -> Dict
     no_rag_records = load_jsonl(reports_dir / "no_rag_reports.jsonl")
     with_rag_records = load_jsonl(reports_dir / "with_rag_reports.jsonl")
 
-    # Evaluate no_rag baseline (no retries)
-    no_rag_verified: List[Dict[str, Any]] = []
-    for rec in no_rag_records:
-        claims = split_into_atomic_claims(rec["note_text"])
-        premises = [build_input_fact_premise(rec)]
-        ver_res = verifier.verify_claims(claims, premises)
-        rec_out = dict(rec)
-        rec_out["initial_verification"] = ver_res
-        rec_out["final_verification"] = ver_res
-        rec_out["retries_used"] = 0
-        no_rag_verified.append(rec_out)
-    save_jsonl(no_rag_verified, reports_dir / "no_rag_verified.jsonl")
+    # Evaluate no_rag baseline (no retries; reuse if already complete)
+    no_rag_verified_path = reports_dir / "no_rag_verified.jsonl"
+    existing_no_rag = load_jsonl(no_rag_verified_path)
+    if (
+        len(existing_no_rag) == len(no_rag_records)
+        and [r.get("case_id") for r in existing_no_rag] == [r.get("case_id") for r in no_rag_records]
+    ):
+        logger.info(f"Reusing completed no_rag verification ({len(existing_no_rag)} cases) -> {no_rag_verified_path}")
+        no_rag_verified = existing_no_rag
+    else:
+        no_rag_verified = []
+        for rec in no_rag_records:
+            claims = split_into_atomic_claims(rec["note_text"])
+            premises = [build_input_fact_premise(rec)]
+            ver_res = verifier.verify_claims(claims, premises)
+            rec_out = dict(rec)
+            rec_out["initial_verification"] = ver_res
+            rec_out["final_verification"] = ver_res
+            rec_out["retries_used"] = 0
+            no_rag_verified.append(rec_out)
+        save_jsonl(no_rag_verified, no_rag_verified_path)
 
-    # Evaluate with_rag + bounded retry loop
+    # Evaluate with_rag + bounded retry loop (with incremental checkpointing & GROQ_API_KEY_2 fallback)
     retry_prompt_path = Path(cfg["paths"]["prompts_dir"]) / "clinical_analyst_retry.txt"
     retry_template = retry_prompt_path.read_text(encoding="utf-8")
 
-    groq_client = None
-    api_key = os.getenv("GROQ_API_KEY", "").strip()
-    if api_key and retries_limit > 0:
+    groq_keys: List[str] = []
+    for env_name in ("GROQ_API_KEY", "GROQ_API_KEY_2"):
+        val = os.getenv(env_name, "").strip()
+        if val and val not in groq_keys:
+            groq_keys.append(val)
+
+    groq_clients: List[Any] = []
+    if groq_keys and retries_limit > 0:
         from groq import Groq
 
-        groq_client = Groq(api_key=api_key)
+        groq_clients = [Groq(api_key=k) for k in groq_keys]
+    active_client_idx = 0
+
+    def call_with_key_fallback(prompt_str: str) -> str:
+        nonlocal active_client_idx
+        base_sleep = float(llm_cfg.get("rate_limit_sleep_sec", 2.5))
+        max_api_retries = int(llm_cfg.get("max_api_retries", 4))
+        while True:
+            for attempt in range(max_api_retries + 2):
+                try:
+                    resp = groq_clients[active_client_idx].chat.completions.create(
+                        model=llm_cfg["model"],
+                        messages=[{"role": "user", "content": prompt_str}],
+                        temperature=float(llm_cfg.get("temperature", 0.0)),
+                        max_tokens=int(llm_cfg.get("max_tokens", 512)),
+                    )
+                    return (resp.choices[0].message.content or "").strip()
+                except Exception as exc:
+                    msg = str(exc)
+                    is_tpd = ("tokens per day" in msg.lower()) or ("tpd" in msg.lower())
+                    if is_tpd:
+                        logger.warning(f"Groq key #{active_client_idx + 1} hit daily TPD limit: {msg[:180]}")
+                        break
+                    if attempt + 1 >= max_api_retries + 2:
+                        raise
+                    # Respect 8K TPM per-minute limits by parsing Groq's retry hint or using exponential backoff
+                    m_wait = re.search(r"try again in\s+(?:(\d+)m)?([\d.]+)s", msg, re.IGNORECASE)
+                    if m_wait:
+                        mins = float(m_wait.group(1) or 0.0)
+                        secs = float(m_wait.group(2) or 0.0)
+                        wait_s = mins * 60.0 + secs + 1.5
+                    else:
+                        wait_s = base_sleep * (2 ** attempt)
+                    logger.warning(f"Groq API attempt {attempt + 1} failed ({msg[:140]}); sleeping {wait_s:.1f}s")
+                    time.sleep(wait_s)
+            if active_client_idx + 1 < len(groq_clients):
+                active_client_idx += 1
+                logger.warning(f"Switching to fallback Groq key #{active_client_idx + 1}.")
+                continue
+            raise RuntimeError("All configured Groq keys exhausted TPD/quota; partial progress saved to cache.")
+
+    cache_path = reports_dir / "verified_reports_cache.jsonl"
+    cached_by_id = {r["case_id"]: r for r in load_jsonl(cache_path)}
+    if cached_by_id:
+        logger.info(f"Loaded {len(cached_by_id)} cached verified with_rag cases from {cache_path}")
 
     with_rag_verified: List[Dict[str, Any]] = []
     retry_recovery_count = 0
 
     for rec in with_rag_records:
+        if rec["case_id"] in cached_by_id:
+            rec_out = cached_by_id[rec["case_id"]]
+            with_rag_verified.append(rec_out)
+            if rec_out.get("retries_used", 0) > 0 and rec_out["final_verification"]["verification_score"] >= tau_v:
+                retry_recovery_count += 1
+            continue
+
         premises = [build_input_fact_premise(rec)] + [ch["text"] for ch in rec.get("retrieved_chunks", [])]
         current_note = rec["note_text"]
         initial_ver = verifier.verify_claims(split_into_atomic_claims(current_note), premises)
@@ -283,7 +349,7 @@ def run_verifier(cfg: Dict[str, Any], max_retries: Optional[int] = None) -> Dict
         final_ver = initial_ver
         retries_used = 0
 
-        if initial_ver["verification_score"] < tau_v and groq_client is not None:
+        if initial_ver["verification_score"] < tau_v and groq_clients:
             for r_idx in range(1, retries_limit + 1):
                 flagged = [
                     f"- [{c['verdict']}] {c['claim_text']}"
@@ -306,19 +372,13 @@ def run_verifier(cfg: Dict[str, Any], max_retries: Optional[int] = None) -> Dict
                     metadata_source=rec.get("metadata_source", "unavailable"),
                     guideline_block=llm_mod.format_guideline_block(rec.get("retrieved_chunks", [])),
                 )
-                current_note = llm_mod.call_groq_with_backoff(
-                    client=groq_client,
-                    model=llm_cfg["model"],
-                    prompt=retry_prompt,
-                    temperature=float(llm_cfg.get("temperature", 0.0)),
-                    max_tokens=int(llm_cfg.get("max_tokens", 512)),
-                    max_retries=int(llm_cfg.get("max_api_retries", 4)),
-                    base_sleep=float(llm_cfg.get("rate_limit_sleep_sec", 2.5)),
-                )
+                current_note = call_with_key_fallback(retry_prompt)
                 retries_used = r_idx
                 final_ver = verifier.verify_claims(split_into_atomic_claims(current_note), premises)
                 history.append({"retry": r_idx, "note_text": current_note, "verification": final_ver})
-                time.sleep(float(llm_cfg.get("rate_limit_sleep_sec", 2.5)))
+                base_sleep = float(llm_cfg.get("rate_limit_sleep_sec", 2.5))
+                pace_s = max(base_sleep, 14.0) if base_sleep >= 1.0 else base_sleep
+                time.sleep(pace_s)
                 if final_ver["verification_score"] >= tau_v:
                     retry_recovery_count += 1
                     break
@@ -329,6 +389,7 @@ def run_verifier(cfg: Dict[str, Any], max_retries: Optional[int] = None) -> Dict
         rec_out["final_verification"] = final_ver
         rec_out["retries_used"] = retries_used
         rec_out["retry_history"] = history
+        append_jsonl(rec_out, cache_path)
         with_rag_verified.append(rec_out)
 
     save_jsonl(with_rag_verified, reports_dir / "verified_reports.jsonl")

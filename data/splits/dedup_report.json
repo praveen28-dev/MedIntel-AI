@@ -1,0 +1,41 @@
+{
+  "raw_image_count": 2115,
+  "md5_duplicates_removed": 0,
+  "phash_near_duplicates_removed": 1186,
+  "deduplicated_image_count": 929,
+  "phash_hamming_threshold": 2,
+  "dataset_source": "OASIS-1",
+  "patient_id_fallback_used": false,
+  "patient_overlap_train_val": 0,
+  "patient_overlap_train_test": 0,
+  "patient_overlap_val_test": 0,
+  "splits": {
+    "train": {
+      "images": 663,
+      "unique_patients": 162,
+      "class_counts": {
+        "Non-Demented": 353,
+        "Very Mild Impairment": 215,
+        "Mild-to-Moderate Impairment": 95
+      }
+    },
+    "val": {
+      "images": 133,
+      "unique_patients": 32,
+      "class_counts": {
+        "Non-Demented": 71,
+        "Very Mild Impairment": 42,
+        "Mild-to-Moderate Impairment": 20
+      }
+    },
+    "test": {
+      "images": 133,
+      "unique_patients": 31,
+      "class_counts": {
+        "Non-Demented": 70,
+        "Very Mild Impairment": 43,
+        "Mild-to-Moderate Impairment": 20
+      }
+    }
+  }
+}

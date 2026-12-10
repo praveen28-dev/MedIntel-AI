@@ -1,0 +1,309 @@
+{
+  "num_queries": 25,
+  "recall_at_1": 0.72,
+  "recall_at_3": 0.92,
+  "recall_at_5": 0.96,
+  "mrr_at_5": 0.83,
+  "details": [
+    {
+      "id": "qa_01",
+      "query": "What are the AT(N) biomarker groupings in the NIA-AA Research Framework?",
+      "first_relevant_rank": 1,
+      "top_sources": [
+        "nia_aa_2018_framework.pdf:p9",
+        "nia_aa_2018_framework.pdf:p2",
+        "nia_aa_2018_framework.pdf:p39",
+        "nia_aa_2018_framework.pdf:p8",
+        "nia_aa_2018_framework.pdf:p40"
+      ]
+    },
+    {
+      "id": "qa_02",
+      "query": "How is neurodegeneration or neuronal injury (N) assessed using structural MRI?",
+      "first_relevant_rank": 1,
+      "top_sources": [
+        "nia_aa_2018_framework.pdf:p12",
+        "nia_aa_2018_framework.pdf:p4",
+        "nia_aa_2018_framework.pdf:p7",
+        "nia_aa_2018_framework.pdf:p24",
+        "nia_aa_2018_framework.pdf:p11"
+      ]
+    },
+    {
+      "id": "qa_03",
+      "query": "Are clinical cognitive syndromes like MCI or dementia sufficient alone to define Alzheimer's disease biologically under NIA-AA?",
+      "first_relevant_rank": 2,
+      "top_sources": [
+        "nia_aa_2018_framework.pdf:p1",
+        "nia_aa_2018_framework.pdf:p3",
+        "nia_aa_2018_framework.pdf:p40",
+        "nia_aa_2018_framework.pdf:p15",
+        "nia_aa_2018_framework.pdf:p17"
+      ]
+    },
+    {
+      "id": "qa_04",
+      "query": "What physical activity interventions does the WHO recommend for reducing risk of cognitive decline?",
+      "first_relevant_rank": 1,
+      "top_sources": [
+        "who_dementia_guidelines_2019.pdf:p14",
+        "who_dementia_guidelines_2019.pdf:p30",
+        "who_dementia_guidelines_2019.pdf:p29",
+        "who_dementia_guidelines_2019.pdf:p46",
+        "who_dementia_guidelines_2019.pdf:p70"
+      ]
+    },
+    {
+      "id": "qa_05",
+      "query": "What does WHO recommend regarding tobacco cessation and cognitive decline?",
+      "first_relevant_rank": 1,
+      "top_sources": [
+        "who_dementia_guidelines_2019.pdf:p33",
+        "who_dementia_guidelines_2019.pdf:p32",
+        "who_dementia_guidelines_2019.pdf:p33",
+        "who_dementia_guidelines_2019.pdf:p90",
+        "who_dementia_guidelines_2019.pdf:p14"
+      ]
+    },
+    {
+      "id": "qa_06",
+      "query": "What dietary patterns such as the Mediterranean diet are evaluated in the WHO guidelines?",
+      "first_relevant_rank": 1,
+      "top_sources": [
+        "who_dementia_guidelines_2019.pdf:p35",
+        "who_dementia_guidelines_2019.pdf:p35",
+        "who_dementia_guidelines_2019.pdf:p73",
+        "who_dementia_guidelines_2019.pdf:p84",
+        "who_dementia_guidelines_2019.pdf:p37"
+      ]
+    },
+    {
+      "id": "qa_07",
+      "query": "How does WHO address hypertension management for dementia risk reduction?",
+      "first_relevant_rank": 1,
+      "top_sources": [
+        "who_dementia_guidelines_2019.pdf:p48",
+        "who_dementia_guidelines_2019.pdf:p50",
+        "who_dementia_guidelines_2019.pdf:p15",
+        "who_dementia_guidelines_2019.pdf:p86",
+        "who_dementia_guidelines_2019.pdf:p1"
+      ]
+    },
+    {
+      "id": "qa_08",
+      "query": "What does WHO state about vitamin B or E supplementation for preventing cognitive decline?",
+      "first_relevant_rank": 1,
+      "top_sources": [
+        "who_dementia_guidelines_2019.pdf:p90",
+        "who_dementia_guidelines_2019.pdf:p37",
+        "who_dementia_guidelines_2019.pdf:p34",
+        "who_dementia_guidelines_2019.pdf:p68",
+        "who_dementia_guidelines_2019.pdf:p14"
+      ]
+    },
+    {
+      "id": "qa_09",
+      "query": "How does the NIA-AA framework distinguish Alzheimer's pathologic change from Alzheimer's disease?",
+      "first_relevant_rank": 1,
+      "top_sources": [
+        "nia_aa_2018_framework.pdf:p40",
+        "nia_aa_2018_framework.pdf:p1",
+        "nia_aa_2018_framework.pdf:p2",
+        "nia_aa_2018_framework.pdf:p3",
+        "nia_aa_2018_framework.pdf:p23"
+      ]
+    },
+    {
+      "id": "qa_10",
+      "query": "What role does clinical staging (cognitively unimpaired, MCI, dementia) play alongside biomarker profiles?",
+      "first_relevant_rank": 1,
+      "top_sources": [
+        "nia_aa_2018_framework.pdf:p51",
+        "nia_aa_2018_framework.pdf:p15",
+        "nia_aa_2018_framework.pdf:p16",
+        "nia_aa_2018_framework.pdf:p17",
+        "nia_aa_2018_framework.pdf:p9"
+      ]
+    },
+    {
+      "id": "qa_11",
+      "query": "Does WHO recommend cognitive training interventions for older adults with normal cognition or MCI?",
+      "first_relevant_rank": 1,
+      "top_sources": [
+        "who_dementia_guidelines_2019.pdf:p42",
+        "who_dementia_guidelines_2019.pdf:p42",
+        "who_dementia_guidelines_2019.pdf:p41",
+        "who_dementia_guidelines_2019.pdf:p85",
+        "who_dementia_guidelines_2019.pdf:p91"
+      ]
+    },
+    {
+      "id": "qa_12",
+      "query": "What does WHO recommend for diabetes mellitus management in relation to dementia risk?",
+      "first_relevant_rank": 1,
+      "top_sources": [
+        "who_dementia_guidelines_2019.pdf:p52",
+        "who_dementia_guidelines_2019.pdf:p51",
+        "who_dementia_guidelines_2019.pdf:p53",
+        "who_dementia_guidelines_2019.pdf:p15",
+        "who_dementia_guidelines_2019.pdf:p92"
+      ]
+    },
+    {
+      "id": "qa_13",
+      "query": "What is the role of structural MRI hippocampal volume or medial temporal atrophy in neurodegenerative staging?",
+      "first_relevant_rank": 2,
+      "top_sources": [
+        "nia_aa_2018_framework.pdf:p31",
+        "nia_aa_2018_framework.pdf:p31",
+        "nia_aa_2018_framework.pdf:p33",
+        "nia_aa_2018_framework.pdf:p34",
+        "nia_aa_2018_framework.pdf:p24"
+      ]
+    },
+    {
+      "id": "qa_14",
+      "query": "Does WHO recommend routine use of multi-domain interventions for cognitive decline risk reduction?",
+      "first_relevant_rank": 4,
+      "top_sources": [
+        "who_dementia_guidelines_2019.pdf:p64",
+        "who_dementia_guidelines_2019.pdf:p62",
+        "who_dementia_guidelines_2019.pdf:p16",
+        "who_dementia_guidelines_2019.pdf:p67",
+        "who_dementia_guidelines_2019.pdf:p22"
+      ]
+    },
+    {
+      "id": "qa_15",
+      "query": "How should research frameworks vs clinical diagnostic criteria be separated in NIA-AA?",
+      "first_relevant_rank": 1,
+      "top_sources": [
+        "nia_aa_2018_framework.pdf:p5",
+        "nia_aa_2018_framework.pdf:p3",
+        "nia_aa_2018_framework.pdf:p14",
+        "nia_aa_2018_framework.pdf:p40",
+        "nia_aa_2018_framework.pdf:p14"
+      ]
+    },
+    {
+      "id": "qa_16",
+      "query": "What does WHO say about alcohol use disorders and risk of cognitive decline?",
+      "first_relevant_rank": 1,
+      "top_sources": [
+        "who_dementia_guidelines_2019.pdf:p38",
+        "who_dementia_guidelines_2019.pdf:p40",
+        "who_dementia_guidelines_2019.pdf:p1",
+        "who_dementia_guidelines_2019.pdf:p3",
+        "who_dementia_guidelines_2019.pdf:p22"
+      ]
+    },
+    {
+      "id": "qa_17",
+      "query": "What does WHO recommend regarding management of depression and social isolation for cognitive health?",
+      "first_relevant_rank": 1,
+      "top_sources": [
+        "who_dementia_guidelines_2019.pdf:p57",
+        "who_dementia_guidelines_2019.pdf:p56",
+        "who_dementia_guidelines_2019.pdf:p58",
+        "who_dementia_guidelines_2019.pdf:p44",
+        "who_dementia_guidelines_2019.pdf:p15"
+      ]
+    },
+    {
+      "id": "qa_18",
+      "query": "How are PET and CSF biomarkers categorized within the AT(N) system?",
+      "first_relevant_rank": 1,
+      "top_sources": [
+        "nia_aa_2018_framework.pdf:p10",
+        "nia_aa_2018_framework.pdf:p13",
+        "nia_aa_2018_framework.pdf:p7",
+        "nia_aa_2018_framework.pdf:p12",
+        "nia_aa_2018_framework.pdf:p39"
+      ]
+    },
+    {
+      "id": "qa_19",
+      "query": "What does WHO recommend regarding hearing loss management and cognitive decline?",
+      "first_relevant_rank": 1,
+      "top_sources": [
+        "who_dementia_guidelines_2019.pdf:p60",
+        "who_dementia_guidelines_2019.pdf:p61",
+        "who_dementia_guidelines_2019.pdf:p92",
+        "who_dementia_guidelines_2019.pdf:p59",
+        "who_dementia_guidelines_2019.pdf:p1"
+      ]
+    },
+    {
+      "id": "qa_20",
+      "query": "What does WHO advise about dyslipidaemia and weight management for mid-life dementia risk?",
+      "first_relevant_rank": 2,
+      "top_sources": [
+        "who_dementia_guidelines_2019.pdf:p55",
+        "who_dementia_guidelines_2019.pdf:p15",
+        "who_dementia_guidelines_2019.pdf:p54",
+        "who_dementia_guidelines_2019.pdf:p87",
+        "who_dementia_guidelines_2019.pdf:p45"
+      ]
+    },
+    {
+      "id": "qa_21",
+      "query": "How does NIA-AA define mild cognitive impairment (MCI) vs mild, moderate, and severe dementia stages?",
+      "first_relevant_rank": 1,
+      "top_sources": [
+        "nia_aa_2018_framework.pdf:p14",
+        "nia_aa_2018_framework.pdf:p15",
+        "nia_aa_2018_framework.pdf:p3",
+        "nia_aa_2018_framework.pdf:p16",
+        "nia_aa_2018_framework.pdf:p14"
+      ]
+    },
+    {
+      "id": "qa_22",
+      "query": "Can MRI alone establish etiologic specificity for Alzheimer's amyloid pathology?",
+      "first_relevant_rank": null,
+      "top_sources": [
+        "nia_aa_2018_framework.pdf:p25",
+        "nia_aa_2018_framework.pdf:p31",
+        "nia_aa_2018_framework.pdf:p25",
+        "nia_aa_2018_framework.pdf:p27",
+        "nia_aa_2018_framework.pdf:p3"
+      ]
+    },
+    {
+      "id": "qa_23",
+      "query": "What does WHO state regarding strength and quality of evidence (GRADE) for lifestyle recommendations?",
+      "first_relevant_rank": 2,
+      "top_sources": [
+        "who_dementia_guidelines_2019.pdf:p89",
+        "who_dementia_guidelines_2019.pdf:p25",
+        "who_dementia_guidelines_2019.pdf:p35",
+        "who_dementia_guidelines_2019.pdf:p26",
+        "who_dementia_guidelines_2019.pdf:p15"
+      ]
+    },
+    {
+      "id": "qa_24",
+      "query": "What neuropathologic or CSF/PET criteria confirm Alzheimer's continuum?",
+      "first_relevant_rank": 1,
+      "top_sources": [
+        "nia_aa_2018_framework.pdf:p4",
+        "nia_aa_2018_framework.pdf:p21",
+        "nia_aa_2018_framework.pdf:p3",
+        "nia_aa_2018_framework.pdf:p31",
+        "nia_aa_2018_framework.pdf:p25"
+      ]
+    },
+    {
+      "id": "qa_25",
+      "query": "What guidance does WHO provide on multi-component physical and dietary lifestyle advice?",
+      "first_relevant_rank": 2,
+      "top_sources": [
+        "who_dementia_guidelines_2019.pdf:p67",
+        "who_dementia_guidelines_2019.pdf:p46",
+        "who_dementia_guidelines_2019.pdf:p19",
+        "who_dementia_guidelines_2019.pdf:p83",
+        "who_dementia_guidelines_2019.pdf:p20"
+      ]
+    }
+  ]
+}

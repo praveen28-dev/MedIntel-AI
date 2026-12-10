@@ -1,0 +1,134 @@
+case_id,patient_id,image_path,label,label_idx,md5,phash,age,sex,mmse,metadata_source
+case_00046,OAS1_0015,data/processed/images/case_00046.png,Very Mild Impairment,1,cdf9544f5b26b686819d09bfe95c5502,941e5ae12d7871cb,76,M,28.0,real_cohort_csv
+case_00047,OAS1_0015,data/processed/images/case_00047.png,Very Mild Impairment,1,f5c60d2a8401277092383c79ca626708,941e5ae12f1c71cb,76,M,28.0,real_cohort_csv
+case_00048,OAS1_0015,data/processed/images/case_00048.png,Very Mild Impairment,1,e8df6d90a59c24cb587b1f83db2710f1,943e58e12f1671cb,76,M,28.0,real_cohort_csv
+case_00049,OAS1_0015,data/processed/images/case_00049.png,Very Mild Impairment,1,11ab73b03fd97dfc5390f8db8f172a21,953e68f0271678cb,76,M,28.0,real_cohort_csv
+case_00050,OAS1_0015,data/processed/images/case_00050.png,Very Mild Impairment,1,8ffe9348f617c5807bbc60c233be9dc7,853e6ee0271378cb,76,M,28.0,real_cohort_csv
+case_00051,OAS1_0015,data/processed/images/case_00051.png,Very Mild Impairment,1,7a48515347fc7de138a5818b7035670d,c53e7ce02f1278c9,76,M,28.0,real_cohort_csv
+case_00052,OAS1_0015,data/processed/images/case_00052.png,Very Mild Impairment,1,1461fc9a0024fcc3983d8cb44250d252,c63e4cf0261e71cb,76,M,28.0,real_cohort_csv
+case_00053,OAS1_0015,data/processed/images/case_00053.png,Very Mild Impairment,1,6faf793efeec455142996bcb7f8b1680,863e48f12e3c71cb,76,M,28.0,real_cohort_csv
+case_00054,OAS1_0015,data/processed/images/case_00054.png,Very Mild Impairment,1,3fae2cc239ed1585f7ee64f51cf6573e,963e48f12e3a71c3,76,M,28.0,real_cohort_csv
+case_00075,OAS1_0020,data/processed/images/case_00075.png,Non-Demented,0,480a3fdcf8079f76596642f5533fd76d,941e7ae12d4c71e3,48,F,29.0,real_cohort_csv
+case_00076,OAS1_0020,data/processed/images/case_00076.png,Non-Demented,0,de8350d954ada4dadcb8b7f33d1ee6b7,941e6ae12d1c75e3,48,F,29.0,real_cohort_csv
+case_00077,OAS1_0020,data/processed/images/case_00077.png,Non-Demented,0,93e3936be1bcd4ca4ced1684a7e69fac,941e6ae12d1e74cb,48,F,29.0,real_cohort_csv
+case_00078,OAS1_0020,data/processed/images/case_00078.png,Non-Demented,0,69b02c51c7b4040e8009592b30b89cc1,951e6ee12b1934cb,48,F,29.0,real_cohort_csv
+case_00079,OAS1_0020,data/processed/images/case_00079.png,Non-Demented,0,d6948df15998abbb71d571ce14689603,851e6ee1231e74cb,48,F,29.0,real_cohort_csv
+case_00080,OAS1_0020,data/processed/images/case_00080.png,Non-Demented,0,16dcbbdc6cea38f06ef01177c1124274,863e69e12c3e70cb,48,F,29.0,real_cohort_csv
+case_00081,OAS1_0020,data/processed/images/case_00081.png,Non-Demented,0,95a34e2f0786f46da7f1c21cf02cf65c,963e6be12d3c30c3,48,F,29.0,real_cohort_csv
+case_00205,OAS1_0065,data/processed/images/case_00205.png,Non-Demented,0,6f1eac8836ee6f118df816d6e407aef1,971e4ae12f3471c9,90,M,25.0,real_cohort_csv
+case_00206,OAS1_0065,data/processed/images/case_00206.png,Non-Demented,0,65b26c365b59632393ebfaf163103bdb,971e68e12b317cc9,90,M,25.0,real_cohort_csv
+case_00207,OAS1_0065,data/processed/images/case_00207.png,Non-Demented,0,f818158fc75b5f3f3ac2b87d2833d59e,831e6ce03b337cc9,90,M,25.0,real_cohort_csv
+case_00208,OAS1_0065,data/processed/images/case_00208.png,Non-Demented,0,e3c1c1ca121e6357ab11519931213080,873e7ce123127cc9,90,M,25.0,real_cohort_csv
+case_00209,OAS1_0065,data/processed/images/case_00209.png,Non-Demented,0,06d51a03f2ada5b2eacfd83b07a60601,961e68c1273c71cf,90,M,25.0,real_cohort_csv
+case_00210,OAS1_0065,data/processed/images/case_00210.png,Non-Demented,0,f42b7ddad2c21faaa689466b3cc2e72f,941e6ac12f76718b,90,M,25.0,real_cohort_csv
+case_00237,OAS1_0071,data/processed/images/case_00237.png,Non-Demented,0,485092a7231235cc5279e5fde5feb3ce,941e7ae32d0c79c3,49,F,30.0,real_cohort_csv
+case_00238,OAS1_0071,data/processed/images/case_00238.png,Non-Demented,0,8d4fd05ce9a1c37ed2a8740c38045fa6,941c7ae12d1e71e3,49,F,30.0,real_cohort_csv
+case_00239,OAS1_0071,data/processed/images/case_00239.png,Non-Demented,0,9561a1645409124ce0c1be63bedb8292,961e6ae3291e71c9,49,F,30.0,real_cohort_csv
+case_00240,OAS1_0071,data/processed/images/case_00240.png,Non-Demented,0,1eade68d25c7fb8c13d32f28020672af,c93e6ee2231c74c9,49,F,30.0,real_cohort_csv
+case_00241,OAS1_0071,data/processed/images/case_00241.png,Non-Demented,0,6ac53c85a933a3c0988752179cdccaeb,863e6ce12d1e70cb,49,F,30.0,real_cohort_csv
+case_00242,OAS1_0071,data/processed/images/case_00242.png,Non-Demented,0,c4fe83c508880433238ce6b0bbafb096,961e6ae12c1e71cb,49,F,30.0,real_cohort_csv
+case_00243,OAS1_0071,data/processed/images/case_00243.png,Non-Demented,0,546abbcc0e6738e34e7b13a4785ca3c7,941e6ae12f2e71c3,49,F,30.0,real_cohort_csv
+case_00244,OAS1_0072,data/processed/images/case_00244.png,Non-Demented,0,65d590b3ed7e30d179b54d9acced506b,951e6ae32b1c71c3,60,F,30.0,real_cohort_csv
+case_00245,OAS1_0072,data/processed/images/case_00245.png,Non-Demented,0,5eba04ef769a2aa5ce8d0bd87ebd976a,941e6ae16b1c71cb,60,F,30.0,real_cohort_csv
+case_00310,OAS1_0110,data/processed/images/case_00310.png,Non-Demented,0,b5353a009c70f4fb6b486b1f38169e6e,941e7ac32f6c7143,84,M,28.0,real_cohort_csv
+case_00311,OAS1_0110,data/processed/images/case_00311.png,Non-Demented,0,2e93933f07175838979117cfeca06e4a,941e58c32f3c71cb,84,M,28.0,real_cohort_csv
+case_00312,OAS1_0110,data/processed/images/case_00312.png,Non-Demented,0,e754ec615b21e522b6662d53cf6e0eb4,961e78c02f3c78cb,84,M,28.0,real_cohort_csv
+case_00313,OAS1_0110,data/processed/images/case_00313.png,Non-Demented,0,a587915903003afdf3be52e9349837b1,853f6ce0271978cb,84,M,28.0,real_cohort_csv
+case_00314,OAS1_0110,data/processed/images/case_00314.png,Non-Demented,0,58c7159b684fc04f90b4c8d5f0110c91,873f7ce0231978c9,84,M,28.0,real_cohort_csv
+case_00315,OAS1_0110,data/processed/images/case_00315.png,Non-Demented,0,62ebb617082a40cb85fa77d6f5a34a84,863e6ce1273a70cb,84,M,28.0,real_cohort_csv
+case_00316,OAS1_0110,data/processed/images/case_00316.png,Non-Demented,0,096397aebb6f0d7e9bc7753376fb778f,943e68c12f7871cb,84,M,28.0,real_cohort_csv
+case_00338,OAS1_0120,data/processed/images/case_00338.png,Very Mild Impairment,1,ba11d69462d2cf96ad60870d90600f0c,941e5ae16d2d32e3,70,M,26.0,real_cohort_csv
+case_00339,OAS1_0120,data/processed/images/case_00339.png,Very Mild Impairment,1,f5546427b18d480a5cbb02fd6e6a4eea,961e5ae1653d70c3,70,M,26.0,real_cohort_csv
+case_00340,OAS1_0120,data/processed/images/case_00340.png,Very Mild Impairment,1,42e1aa5dcccdc57951964c8bbcd68a57,961e4ae1653579c9,70,M,26.0,real_cohort_csv
+case_00341,OAS1_0120,data/processed/images/case_00341.png,Very Mild Impairment,1,300ec88718d743c4a58732871e6a991e,951e68e3271d78c9,70,M,26.0,real_cohort_csv
+case_00342,OAS1_0120,data/processed/images/case_00342.png,Very Mild Impairment,1,8f6e87addd6da8b6f50953139b271e97,853e6ce3231d78c9,70,M,26.0,real_cohort_csv
+case_00343,OAS1_0120,data/processed/images/case_00343.png,Very Mild Impairment,1,a66c8f2a3a0d5f8a8a6d27a09234cae8,873e68e1673c34c9,70,M,26.0,real_cohort_csv
+case_00344,OAS1_0120,data/processed/images/case_00344.png,Very Mild Impairment,1,789d7ac910a69180f6afa413270a7c4e,943e5ae16e3c31c9,70,M,26.0,real_cohort_csv
+case_00345,OAS1_0122,data/processed/images/case_00345.png,Mild-to-Moderate Impairment,2,27f6599c9356af524de1263b993fb39a,941e6be12d3c33c3,83,F,22.0,real_cohort_csv
+case_00346,OAS1_0122,data/processed/images/case_00346.png,Mild-to-Moderate Impairment,2,c6d1ada4db9dd389ccaed22240ffad07,941e69e12e3473cb,83,F,22.0,real_cohort_csv
+case_00347,OAS1_0122,data/processed/images/case_00347.png,Mild-to-Moderate Impairment,2,18a6542657734ba8bde6500cc50870bc,861e69e12e3479cb,83,F,22.0,real_cohort_csv
+case_00348,OAS1_0122,data/processed/images/case_00348.png,Mild-to-Moderate Impairment,2,e21b428275f248cf26f4657e94a6fb1b,c31c6ce12f3278cb,83,F,22.0,real_cohort_csv
+case_00349,OAS1_0122,data/processed/images/case_00349.png,Mild-to-Moderate Impairment,2,243a87fc0f39d998c7c505f4e5b7ae38,c11e6ee22b3879c9,83,F,22.0,real_cohort_csv
+case_00350,OAS1_0122,data/processed/images/case_00350.png,Mild-to-Moderate Impairment,2,008e4fc4e18c9d3c34620fe64954ef6e,c31e6cf1263871cb,83,F,22.0,real_cohort_csv
+case_00351,OAS1_0122,data/processed/images/case_00351.png,Mild-to-Moderate Impairment,2,6498ec655187d49e018e94ec2544aed2,961e68f12e3c33c3,83,F,22.0,real_cohort_csv
+case_00352,OAS1_0122,data/processed/images/case_00352.png,Mild-to-Moderate Impairment,2,2dadf1b1c005a9ba7153f8f398be2e32,941e68e12f3c33c7,83,F,22.0,real_cohort_csv
+case_00386,OAS1_0138,data/processed/images/case_00386.png,Non-Demented,0,1a916bc7dcbfee2a25a80b67ce41b6e1,951e58e12f1a79c9,80,M,28.0,real_cohort_csv
+case_00387,OAS1_0138,data/processed/images/case_00387.png,Non-Demented,0,221c0d072c0bfc99358c8520f370a0e2,813d6ee02b177cc9,80,M,28.0,real_cohort_csv
+case_00388,OAS1_0138,data/processed/images/case_00388.png,Non-Demented,0,6873d5d5e7611a23e5d3b853bf59ebd1,851e5ee12b1a7cc9,80,M,28.0,real_cohort_csv
+case_00389,OAS1_0138,data/processed/images/case_00389.png,Non-Demented,0,67142eb35ce80bfd48a345d82bc153d6,861e68e1277e31cb,80,M,28.0,real_cohort_csv
+case_00390,OAS1_0138,data/processed/images/case_00390.png,Non-Demented,0,669ffa35f9b07665c9bae561a32ee249,941e78e12f7431cb,80,M,28.0,real_cohort_csv
+case_00391,OAS1_0139,data/processed/images/case_00391.png,Non-Demented,0,9dac7a5e057a241bd3025d140a76950a,941e7ae32d3c31c9,72,F,28.0,real_cohort_csv
+case_00392,OAS1_0139,data/processed/images/case_00392.png,Non-Demented,0,9e35835f8227955da4a38853cdd847cc,993e6ce32b1970c9,72,F,28.0,real_cohort_csv
+case_00398,OAS1_0143,data/processed/images/case_00398.png,Very Mild Impairment,1,71acac1340baa0bdbe7578876a9b77a0,951e6ae12d6871cb,66,M,30.0,real_cohort_csv
+case_00399,OAS1_0143,data/processed/images/case_00399.png,Very Mild Impairment,1,7c1ccd6116df566914561491af137652,951e6ae12b3875c3,66,M,30.0,real_cohort_csv
+case_00400,OAS1_0143,data/processed/images/case_00400.png,Very Mild Impairment,1,8857abfcbd4db6daab72f49bba580f79,951e6ae12b1b3dc1,66,M,30.0,real_cohort_csv
+case_00401,OAS1_0143,data/processed/images/case_00401.png,Very Mild Impairment,1,775ea2f860bde5596629f89446d0aa8e,c13f6ce32b1878c9,66,M,30.0,real_cohort_csv
+case_00402,OAS1_0143,data/processed/images/case_00402.png,Very Mild Impairment,1,c3af58ec76519f2a5f5e08d94f17e07b,8d1e6ee1271c70cb,66,M,30.0,real_cohort_csv
+case_00413,OAS1_0157,data/processed/images/case_00413.png,Non-Demented,0,464c4286f829c0868a78bd793b871c8f,953e6ce12f1a34c9,86,F,30.0,real_cohort_csv
+case_00414,OAS1_0157,data/processed/images/case_00414.png,Non-Demented,0,dc0643a56f28b17151b158a8dcd48bc1,941e6ae12f3e34c9,86,F,30.0,real_cohort_csv
+case_00415,OAS1_0157,data/processed/images/case_00415.png,Non-Demented,0,4e7ada5c8cd8f8b56b70a823dbe0b591,941e7ae12f3631c9,86,F,30.0,real_cohort_csv
+case_00417,OAS1_0161,data/processed/images/case_00417.png,Very Mild Impairment,1,e0231a48de34a87b1ea5b4b1b558a944,971e6ae1271471cb,84,F,27.0,real_cohort_csv
+case_00418,OAS1_0161,data/processed/images/case_00418.png,Very Mild Impairment,1,b349a0da0e49fe7e5937427cc1432a08,931e6ee1231a79c9,84,F,27.0,real_cohort_csv
+case_00419,OAS1_0161,data/processed/images/case_00419.png,Very Mild Impairment,1,762c940772a499b10cf64130b16623e3,851e6ce12b1e79c9,84,F,27.0,real_cohort_csv
+case_00420,OAS1_0164,data/processed/images/case_00420.png,Very Mild Impairment,1,38d22e7239a8467969ff3ff6d430256b,941e7ac12f2c71e3,81,F,28.0,real_cohort_csv
+case_00421,OAS1_0164,data/processed/images/case_00421.png,Very Mild Impairment,1,3a75ae3dcd7ae4e82a8f622e5abe675f,961e6ae12e3c71c3,81,F,28.0,real_cohort_csv
+case_00422,OAS1_0164,data/processed/images/case_00422.png,Very Mild Impairment,1,27cffc8f5e3efcde14b24c3e43ebdda8,873e6ce12e1639c9,81,F,28.0,real_cohort_csv
+case_00423,OAS1_0164,data/processed/images/case_00423.png,Very Mild Impairment,1,4a62a2deaeff9bbe0c739bc9d53b88a0,853e6ce2271b39c9,81,F,28.0,real_cohort_csv
+case_00424,OAS1_0164,data/processed/images/case_00424.png,Very Mild Impairment,1,11c302e07a2d47850f9fc29e3261e9fa,873e6ce02f3831cb,81,F,28.0,real_cohort_csv
+case_00430,OAS1_0169,data/processed/images/case_00430.png,Non-Demented,0,fc92ff3cc1435d789becf03bc41d4131,941e5ac36d3d3163,88,F,30.0,real_cohort_csv
+case_00431,OAS1_0169,data/processed/images/case_00431.png,Non-Demented,0,03b926f80c9408d3b3bd82b621bb350e,941e5ad12f3439e3,88,F,30.0,real_cohort_csv
+case_00432,OAS1_0169,data/processed/images/case_00432.png,Non-Demented,0,93eeac9300a5f919c9b25eede6090547,871e6ae12b3239cb,88,F,30.0,real_cohort_csv
+case_00433,OAS1_0169,data/processed/images/case_00433.png,Non-Demented,0,2fd2de5315d2b4a9a9c781541e80c259,853f6ee12e1c38c9,88,F,30.0,real_cohort_csv
+case_00434,OAS1_0169,data/processed/images/case_00434.png,Non-Demented,0,73a7becbe3cafec30c7e44b5803f2ef3,853e6ae12e3c70cb,88,F,30.0,real_cohort_csv
+case_00435,OAS1_0169,data/processed/images/case_00435.png,Non-Demented,0,08ed064afc3102caf1babbcbdee0e1fb,843e7ae12f3c31c3,88,F,30.0,real_cohort_csv
+case_00557,OAS1_0223,data/processed/images/case_00557.png,Mild-to-Moderate Impairment,2,9279e7b2d569915a836ef8bb053a963b,853e7ae12b1a74c9,84,M,20.0,real_cohort_csv
+case_00558,OAS1_0223,data/processed/images/case_00558.png,Mild-to-Moderate Impairment,2,84a9391d4510144a1d72a05a8e78a392,873e68e12f3630cb,84,M,20.0,real_cohort_csv
+case_00559,OAS1_0223,data/processed/images/case_00559.png,Mild-to-Moderate Impairment,2,fb3b703706f9a3e6e7613820b795c01c,963e6ac12f3431cb,84,M,20.0,real_cohort_csv
+case_00595,OAS1_0240,data/processed/images/case_00595.png,Very Mild Impairment,1,acc5eaf09de6ca43730b12857bddeeb9,d31e6ce127127cc9,74,F,26.0,real_cohort_csv
+case_00596,OAS1_0240,data/processed/images/case_00596.png,Very Mild Impairment,1,4e514068dcca5f7bddf293f2bdec4b3e,c31e2ce32e3378c9,74,F,26.0,real_cohort_csv
+case_00597,OAS1_0240,data/processed/images/case_00597.png,Very Mild Impairment,1,703506846a97a3282fb16ad49ffbd636,c31e6de1263870db,74,F,26.0,real_cohort_csv
+case_00598,OAS1_0240,data/processed/images/case_00598.png,Very Mild Impairment,1,981cb564c506cd1bba45484cab2f14fe,941e6be12c3875cb,74,F,26.0,real_cohort_csv
+case_00599,OAS1_0240,data/processed/images/case_00599.png,Very Mild Impairment,1,63c3aac8c1f0beb1a584c682f37de02f,941e6ae12f3c358b,74,F,26.0,real_cohort_csv
+case_00611,OAS1_0254,data/processed/images/case_00611.png,Non-Demented,0,2e6e5d8c73c4bc875f291b77caffbe7c,931e6ee1271478cb,85,F,29.0,real_cohort_csv
+case_00612,OAS1_0254,data/processed/images/case_00612.png,Non-Demented,0,f61d708ee218aac17334a9d2081efa86,851e7ce1233279cb,85,F,29.0,real_cohort_csv
+case_00613,OAS1_0254,data/processed/images/case_00613.png,Non-Demented,0,a2b0a7505149add3ce2fd6e9d2a32a92,853e48e12f3479cb,85,F,29.0,real_cohort_csv
+case_00621,OAS1_0259,data/processed/images/case_00621.png,Non-Demented,0,3dbf45aca28c0124519b4d5822f6f7d9,953e6ae22d1970cb,78,F,29.0,real_cohort_csv
+case_00641,OAS1_0270,data/processed/images/case_00641.png,Non-Demented,0,a8b810f7682476aa8b8012323a4b2216,971e6ae12b3878c9,93,F,30.0,real_cohort_csv
+case_00642,OAS1_0270,data/processed/images/case_00642.png,Non-Demented,0,f1805d2a0e6c0968ed7d74dd4026d672,971e6ce02b3378c9,93,F,30.0,real_cohort_csv
+case_00643,OAS1_0270,data/processed/images/case_00643.png,Non-Demented,0,0779598053e5aa2da43f0f969828f787,871e4ae12f3a74c9,93,F,30.0,real_cohort_csv
+case_00644,OAS1_0270,data/processed/images/case_00644.png,Non-Demented,0,9184cbe1ffce0dc0b470e8ae6851d0ec,961e6ac12f7831cb,93,F,30.0,real_cohort_csv
+case_00645,OAS1_0270,data/processed/images/case_00645.png,Non-Demented,0,bf0d13a28495bee82ebf64e9d9e14b17,951e7ac12f78318b,93,F,30.0,real_cohort_csv
+case_00662,OAS1_0278,data/processed/images/case_00662.png,Mild-to-Moderate Impairment,2,b34928a1725d3449371538c05163de36,941e7af12c3871cb,96,F,26.0,real_cohort_csv
+case_00663,OAS1_0278,data/processed/images/case_00663.png,Mild-to-Moderate Impairment,2,62a14b6554635d81647f6df9e8a1d7b9,970e6af32c3a70c9,96,F,26.0,real_cohort_csv
+case_00664,OAS1_0278,data/processed/images/case_00664.png,Mild-to-Moderate Impairment,2,71720fdb71536998e1132429f9a7000c,853e6ee3261a78c9,96,F,26.0,real_cohort_csv
+case_00665,OAS1_0278,data/processed/images/case_00665.png,Mild-to-Moderate Impairment,2,4fa11ff17f1c0a8462c3ba9fcfb193ff,961e68e12d7871cb,96,F,26.0,real_cohort_csv
+case_00666,OAS1_0278,data/processed/images/case_00666.png,Mild-to-Moderate Impairment,2,a97b1edf7bb70d4d6a0ce7f30fc47010,941e68e12d7c71c7,96,F,26.0,real_cohort_csv
+case_00683,OAS1_0286,data/processed/images/case_00683.png,Very Mild Impairment,1,be0993771771d93af60ebb53f26554c0,971e4ae1291c7ce3,83,F,20.0,real_cohort_csv
+case_00684,OAS1_0286,data/processed/images/case_00684.png,Very Mild Impairment,1,a6d6b9bdbaae44f9a72fa03cbe56591d,873e78e12c3e70c3,83,F,20.0,real_cohort_csv
+case_00692,OAS1_0289,data/processed/images/case_00692.png,Non-Demented,0,3d47013e42e21a3a0823df657d852182,951e7ae12b0e78c9,59,F,28.0,real_cohort_csv
+case_00717,OAS1_0301,data/processed/images/case_00717.png,Non-Demented,0,5747ff7c6274b710463f40c56f4cba3d,941e5af12f2c71c3,90,F,28.0,real_cohort_csv
+case_00718,OAS1_0301,data/processed/images/case_00718.png,Non-Demented,0,9bc3b068332fde4dcb78a9fb8283788a,961e6af1271670cb,90,F,28.0,real_cohort_csv
+case_00719,OAS1_0301,data/processed/images/case_00719.png,Non-Demented,0,a3fc65d20a88c935e162f10a68d28395,871e6ce1271678cb,90,F,28.0,real_cohort_csv
+case_00720,OAS1_0301,data/processed/images/case_00720.png,Non-Demented,0,18ccd71da6e94decd0311d884c675ab3,853f6ce0271e78c9,90,F,28.0,real_cohort_csv
+case_00754,OAS1_0330,data/processed/images/case_00754.png,Non-Demented,0,2c94da37dad61c687f1432a6e7c36c23,951e6ae12b1d71c9,80,F,27.0,real_cohort_csv
+case_00755,OAS1_0330,data/processed/images/case_00755.png,Non-Demented,0,9758998896f7c5738544e3e0fee2a7cd,971e69e12f1a74c1,80,F,27.0,real_cohort_csv
+case_00797,OAS1_0357,data/processed/images/case_00797.png,Non-Demented,0,f37f7a7190e25da6273b86e686259ea5,911e6ee1231e78cb,55,F,30.0,real_cohort_csv
+case_00827,OAS1_0373,data/processed/images/case_00827.png,Mild-to-Moderate Impairment,2,e602e05b2be71311c35ce4fb1a5c57c7,943e5ad12d6d3163,80,F,20.0,real_cohort_csv
+case_00828,OAS1_0373,data/processed/images/case_00828.png,Mild-to-Moderate Impairment,2,99aa6c42ac3b49dd30a6a7051ed1eb51,943e6ac12f1e70cb,80,F,20.0,real_cohort_csv
+case_00829,OAS1_0373,data/processed/images/case_00829.png,Mild-to-Moderate Impairment,2,f8ccd69fa8bd014add5a0041ccf32e9a,953e6ae1271678c9,80,F,20.0,real_cohort_csv
+case_00830,OAS1_0373,data/processed/images/case_00830.png,Mild-to-Moderate Impairment,2,abf7883c67c0ed7f5849c5d42d7fa9c8,853e4af12f3a70c9,80,F,20.0,real_cohort_csv
+case_00852,OAS1_0400,data/processed/images/case_00852.png,Very Mild Impairment,1,d5a059217373ff828424d69dbaaff6d0,831e6ce12f3478cb,92,F,25.0,real_cohort_csv
+case_00853,OAS1_0400,data/processed/images/case_00853.png,Very Mild Impairment,1,a40b9c7db9f7e7c0ff7757c09234ed50,c51e7ce12b1978c9,92,F,25.0,real_cohort_csv
+case_00854,OAS1_0400,data/processed/images/case_00854.png,Very Mild Impairment,1,a55e4fe390f394ee0f1b8a6b97242e79,c63e78f12f1070cb,92,F,25.0,real_cohort_csv
+case_00861,OAS1_0404,data/processed/images/case_00861.png,Non-Demented,0,ab5543c32805c7fef5d8c4c8c1c38d41,963e6ac16c3c31cb,73,F,29.0,real_cohort_csv
+case_00862,OAS1_0404,data/processed/images/case_00862.png,Non-Demented,0,916fef40a4f3b1b2a0df283e2133c68a,963e6ae16d1c31c9,73,F,29.0,real_cohort_csv
+case_00863,OAS1_0404,data/processed/images/case_00863.png,Non-Demented,0,c63dc1ea0413f07cca4142773aa50443,933e6ee3231439c9,73,F,29.0,real_cohort_csv
+case_00864,OAS1_0404,data/processed/images/case_00864.png,Non-Demented,0,84c47f7c3c1c5db1aae17674a5c0d9da,871e6ee16b1638c9,73,F,29.0,real_cohort_csv
+case_00868,OAS1_0418,data/processed/images/case_00868.png,Very Mild Impairment,1,0f960a4ccf6b60f67b320ffd40cc5269,951c6ae32b1a79c9,74,M,28.0,real_cohort_csv
+case_00869,OAS1_0418,data/processed/images/case_00869.png,Very Mild Impairment,1,5fc8e508fc3ba7f0401493d0652cb4a8,853f6ee12f103cc9,74,M,28.0,real_cohort_csv
+case_00870,OAS1_0418,data/processed/images/case_00870.png,Very Mild Impairment,1,30585b543da33b412d5fc06114bbe13b,953e6ae12f3c308b,74,M,28.0,real_cohort_csv
+case_00886,OAS1_0428,data/processed/images/case_00886.png,Non-Demented,0,31432e086a2b526169cffb2dbb6f6f78,941e5ad16d6c31c7,84,F,28.0,real_cohort_csv
+case_00887,OAS1_0428,data/processed/images/case_00887.png,Non-Demented,0,577b174f14de47b935d2bed31483c765,951e4af16f0c31cb,84,F,28.0,real_cohort_csv
+case_00888,OAS1_0428,data/processed/images/case_00888.png,Non-Demented,0,ccc1bf119221d85cd51ed8de31cd6c93,951e4ae12b1a3dcb,84,F,28.0,real_cohort_csv
+case_00924,OAS1_0456,data/processed/images/case_00924.png,Non-Demented,0,27b7f58c7f8b379e3038605a31e6e520,941e7ae16b3431cb,61,M,30.0,real_cohort_csv
+case_00925,OAS1_0456,data/processed/images/case_00925.png,Non-Demented,0,e6da67c462f7a13265178ea6e57e05a8,953e7ac12f743183,61,M,30.0,real_cohort_csv

@@ -1,0 +1,39 @@
+{
+  "n_evaluated": 80,
+  "tau_p_default": 0.7,
+  "tau_v_default": 0.5,
+  "overall_mri_accuracy": 0.5625,
+  "mean_reliability_R": 0.4597395641422479,
+  "tiers": [
+    {
+      "triage_tier": "Tier 1: Auto-Supported",
+      "count": 13,
+      "percentage": 16.25,
+      "mri_correct": 10,
+      "mri_accuracy": 0.7692307692307693,
+      "mean_reliability_R": 0.5869820148047892,
+      "mean_P": 0.8423927689090203,
+      "mean_V": 0.6307692307692307
+    },
+    {
+      "triage_tier": "Tier 2: Human-in-the-Loop",
+      "count": 0,
+      "percentage": 0.0,
+      "mri_correct": 0,
+      "mri_accuracy": null,
+      "mean_reliability_R": null,
+      "mean_P": null,
+      "mean_V": null
+    },
+    {
+      "triage_tier": "Tier 3: Abstain/Refer",
+      "count": 67,
+      "percentage": 83.75,
+      "mri_correct": 35,
+      "mri_accuracy": 0.5223880597014925,
+      "mean_reliability_R": 0.43505073043160564,
+      "mean_P": 0.48829132673828873,
+      "mean_V": 0.5509950248756219
+    }
+  ]
+}

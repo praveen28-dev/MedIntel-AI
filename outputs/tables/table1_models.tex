@@ -1,0 +1,10 @@
+\begin{tabular}{llrrrrrrrrrrrrrrrrrr}
+\toprule
+model & seed0_k_over_N & seed0_acc_pct & acc_mean & acc_mean_pct & acc_std & acc_std_pct & acc_95ci_low & acc_95ci_high & macro_f1_mean & macro_f1_std & macro_auc_mean & temp_mean & uncal_ece_mean & cal_ece_mean & cal_nll_mean & cal_brier_mean & gradcam_overlap_X & gradcam_deletion_auc & gradcam_insertion_auc \\
+\midrule
+baseline_cnn & 62/133 & 46.6165 & 0.4536 & 45.3634 & 0.0217 & 2.1705 & 0.3759 & 0.5489 & 0.3634 & 0.0185 & 0.5914 & 0.7850 & 0.1581 & 0.1703 & 1.0109 & 0.6461 & NaN & NaN & NaN \\
+resnet50 & 73/133 & 54.8872 & 0.5764 & 57.6441 & 0.0355 & 3.5532 & 0.4662 & 0.6316 & 0.5095 & 0.0577 & 0.7232 & 1.0175 & 0.1026 & 0.0888 & 0.8980 & 0.5353 & NaN & NaN & NaN \\
+vgg16_frozen & 68/133 & 51.1278 & 0.5238 & 52.3810 & 0.0115 & 1.1485 & 0.4286 & 0.5940 & 0.4623 & 0.0177 & 0.7572 & 1.2972 & 0.1312 & 0.1162 & 0.8911 & 0.5390 & 0.2889 & 0.4226 & 0.4560 \\
+vgg16_finetuned & 79/133 & 59.3985 & 0.5915 & 59.1479 & 0.0339 & 3.3904 & 0.5113 & 0.6692 & 0.5064 & 0.0531 & 0.7643 & 2.6870 & 0.1862 & 0.0885 & 0.8212 & 0.4981 & 0.1840 & 0.6459 & 0.6630 \\
+\bottomrule
+\end{tabular}

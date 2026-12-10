@@ -1,0 +1,56 @@
+[
+  {
+    "model_name": "vgg16_frozen",
+    "seed": 42,
+    "n_cases": 133,
+    "mean_intracranial_overlap": 0.25689539001371503,
+    "std_intracranial_overlap": 0.2642091672960327,
+    "mean_deletion_auc": 0.36368235562196277,
+    "mean_insertion_auc": 0.38691090348455004
+  },
+  {
+    "model_name": "vgg16_frozen",
+    "seed": 123,
+    "n_cases": 133,
+    "mean_intracranial_overlap": 0.4374248306551686,
+    "std_intracranial_overlap": 0.3462395825876541,
+    "mean_deletion_auc": 0.3730499942142768,
+    "mean_insertion_auc": 0.4134439257064596
+  },
+  {
+    "model_name": "vgg16_frozen",
+    "seed": 456,
+    "n_cases": 133,
+    "mean_intracranial_overlap": 0.17247036334387772,
+    "std_intracranial_overlap": 0.2784187187622914,
+    "mean_deletion_auc": 0.5311196854844665,
+    "mean_insertion_auc": 0.5676711931929536
+  },
+  {
+    "model_name": "vgg16_finetuned",
+    "seed": 42,
+    "n_cases": 133,
+    "mean_intracranial_overlap": 0.20460137109647222,
+    "std_intracranial_overlap": 0.2999594554451505,
+    "mean_deletion_auc": 0.521011813237962,
+    "mean_insertion_auc": 0.563389722921967
+  },
+  {
+    "model_name": "vgg16_finetuned",
+    "seed": 123,
+    "n_cases": 133,
+    "mean_intracranial_overlap": 0.21801927517794192,
+    "std_intracranial_overlap": 0.32885822504539935,
+    "mean_deletion_auc": 0.699797635434873,
+    "mean_insertion_auc": 0.7023966482488931
+  },
+  {
+    "model_name": "vgg16_finetuned",
+    "seed": 456,
+    "n_cases": 133,
+    "mean_intracranial_overlap": 0.1292824889756384,
+    "std_intracranial_overlap": 0.25720354349469565,
+    "mean_deletion_auc": 0.716886908899034,
+    "mean_insertion_auc": 0.7230725212985929
+  }
+]

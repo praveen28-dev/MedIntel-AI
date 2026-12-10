@@ -59,11 +59,22 @@ def _build_temp_config(tmp_path: Path) -> dict:
         "prompts_dir": str(REPO_ROOT / "configs" / "prompts"),
     }
     cfg["project"]["seeds"] = [42]
+    cfg["data"]["classes"] = [
+        "Non-Demented",
+        "Very Mild Impairment",
+        "Mild Impairment",
+        "Moderate Impairment",
+    ]
+    cfg["data"]["label_aliases"].update({
+        "MildDemented": "Mild Impairment",
+        "ModerateDemented": "Moderate Impairment",
+    })
     cfg["data"]["image_size"] = [64, 64]
     cfg["data"]["allow_synthetic_metadata"] = True
     cfg["training"]["epochs"] = 1
     cfg["training"]["batch_size"] = 4
     cfg["training"]["num_workers"] = 0
+    cfg["training"]["use_amp"] = False
     cfg["training"]["models"] = ["baseline_cnn", "resnet50", "vgg16_frozen", "vgg16_finetuned"]
     # Keep VGG16 conv features identical while avoiding >256MB sandbox single-tensor allocation limit
     cfg["training"]["model_params"]["vgg16_frozen"]["classifier_hidden_dim"] = 128

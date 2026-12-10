@@ -1,0 +1,12 @@
+\begin{tabular}{lrlllll}
+\toprule
+variant & total_claims & verifier_flagged_pct & human_audited_unsupported & rag_recall_at_5 & mean_V & notes \\
+\midrule
+(1) CNN Only (Fine-Tuned VGG16) & 0 & N/A & N/A & N/A & N/A & Test MRI Acc=0.5625 \\
+(2) + Llama-3 Clinical Analyst (no_rag) & 380 & 67.11% & 256/286 (89.51%) & N/A & 0.334 & Cohen's kappa=0.702 \\
+(3) + FAISS Guideline RAG (retry=0) & 395 & 74.43% & [See Final] & 0.960 & 0.253 & Single-pass RAG generation \\
+(4) + NLI Claim Verifier (Filter) & 395 & 74.43% & [Flags V < 0.50] & 0.960 & 0.253 & Cases below tau_V=70 \\
+(5) + Bounded 2-Retry Loop (Final) & 407 & 43.49% & 116/302 (38.41%) & 0.960 & 0.564 & Recovered=45; Cohen's kappa=0.702 \\
+(6) + 3-Tier Selective Triage (Tier 1) & 407 & 43.49% & 116/302 (38.41%) & 0.960 & 0.631 & Tier 1 Coverage=16.2%, MRI Acc=0.7692307692307693 \\
+\bottomrule
+\end{tabular}

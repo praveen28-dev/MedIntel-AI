@@ -1,0 +1,4 @@
+triage_tier,count,percentage,mri_correct,mri_accuracy,mean_reliability_R,mean_P,mean_V
+Tier 1: Auto-Supported,13,16.25,10,0.7692307692307693,0.5869820148047892,0.8423927689090203,0.6307692307692307
+Tier 2: Human-in-the-Loop,0,0.0,0,,,,
+Tier 3: Abstain/Refer,67,83.75,35,0.5223880597014925,0.43505073043160564,0.48829132673828873,0.5509950248756219

@@ -317,7 +317,7 @@ def plot_fig2_roc_and_cm(cfg: Dict[str, Any], figures_dir: Path, dpi: int = 300)
     ax1.legend(loc="lower right", fontsize=8)
     ax1.grid(alpha=0.25)
 
-    # Panel B: 4x4 Confusion Matrix with support
+    # Panel B: Confusion Matrix with support
     cm = np.zeros((num_classes, num_classes), dtype=int)
     for yt, yp in zip(y_true, y_pred):
         cm[yt, yp] += 1
@@ -332,7 +332,7 @@ def plot_fig2_roc_and_cm(cfg: Dict[str, Any], figures_dir: Path, dpi: int = 300)
     ax2.set_yticklabels(short_names, fontsize=8)
     ax2.set_xlabel("Predicted Class")
     ax2.set_ylabel("True Class")
-    ax2.set_title(f"4x4 Confusion Matrix (Acc={np.sum(y_true == y_pred)}/{len(y_true)})", fontsize=11)
+    ax2.set_title(f"{num_classes}x{num_classes} Confusion Matrix (Acc={np.sum(y_true == y_pred)}/{len(y_true)})", fontsize=11)
 
     for i in range(num_classes):
         for j in range(num_classes):
